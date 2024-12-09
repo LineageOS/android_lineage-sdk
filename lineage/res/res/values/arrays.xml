@@ -113,7 +113,7 @@
          Order & size must match with keyhandler_keycodes -->
     <string-array name="keyhandler_packages">
         <item>com.google.android.tv</item>
-        <item>android.settings.SETTINGS</item> <!-- This is an intent -->
+        <item>org.lineageos.tv.launcher.SYSTEM_OPTIONS</item> <!-- This is an intent -->
         <item>com.google.android.youtube.tv</item>
         <item>com.netflix.ninja</item>
         <item>com.amazon.amazonvideo.livingroom/com.amazon.ignition.IgnitionActivity</item>
@@ -122,5 +122,21 @@
         <item>com.android.vending</item>
         <item>com.google.android.intent.action.CONNECT_INPUT</item>
         <item>android.intent.action.ALL_APPS</item>
+    </string-array>
+
+    <!-- Array of packages for long presses of special keys on device.
+         Keys with an empty item have no long press action.
+         Order & size must match with keyhandler_keycodes -->
+    <string-array name="keyhandler_long_press_packages" translatable="false">
+        <item></item> <!-- KEYCODE_TV -->
+        <item>android.settings.SETTINGS</item> <!-- KEYCODE_SETTINGS -->
+        <item></item> <!-- KEYCODE_BUTTON_3 -->
+        <item></item> <!-- KEYCODE_BUTTON_4 -->
+        <item></item> <!-- KEYCODE_BUTTON_5 -->
+        <item></item> <!-- KEYCODE_BUTTON_6 -->
+        <item></item> <!-- KEYCODE_BUTTON_7 -->
+        <item></item> <!-- KEYCODE_BUTTON_8 -->
+        <item></item> <!-- KEYCODE_PAIRING -->
+        <item>org.lineageos.tv.launcher.SYSTEM_OPTIONS</item> <!-- KEYCODE_ALL_APPS -->
     </string-array>
 </resources>
