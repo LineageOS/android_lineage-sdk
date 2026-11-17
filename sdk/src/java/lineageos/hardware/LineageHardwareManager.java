@@ -582,7 +582,7 @@ public final class LineageHardwareManager {
                         IDisplayModes.Stub.asInterface(mAIDLMap.get(FEATURE_DISPLAY_MODES));
                 modes = AIDLHelper.fromAIDLModes(displayModes.getDisplayModes());
             }
-        } catch (RemoteException e) {
+        } catch (RemoteException | UnsupportedOperationException e) {
         } finally {
             if (modes == null) {
                 return null;
@@ -609,7 +609,7 @@ public final class LineageHardwareManager {
                         IDisplayModes.Stub.asInterface(mAIDLMap.get(FEATURE_DISPLAY_MODES));
                 mode = AIDLHelper.fromAIDLMode(displayModes.getCurrentDisplayMode());
             }
-        } catch (RemoteException e) {
+        } catch (RemoteException | UnsupportedOperationException e) {
         } finally {
             return mode != null ? remapDisplayMode(mode) : null;
         }
@@ -626,7 +626,7 @@ public final class LineageHardwareManager {
                         IDisplayModes.Stub.asInterface(mAIDLMap.get(FEATURE_DISPLAY_MODES));
                 mode = AIDLHelper.fromAIDLMode(displayModes.getDefaultDisplayMode());
             }
-        } catch (RemoteException e) {
+        } catch (RemoteException | UnsupportedOperationException e) {
         } finally {
             return mode != null ? remapDisplayMode(mode) : null;
         }
@@ -643,7 +643,7 @@ public final class LineageHardwareManager {
                 displayModes.setDisplayMode(mode.id, makeDefault);
                 return true;
             }
-        } catch (RemoteException e) {
+        } catch (RemoteException | UnsupportedOperationException e) {
         }
         return false;
     }
@@ -723,7 +723,7 @@ public final class LineageHardwareManager {
                         mAIDLMap.get(FEATURE_PICTURE_ADJUSTMENT));
                 return AIDLHelper.fromAIDLHSIC(pictureAdjustment.getPictureAdjustment());
             }
-        } catch (RemoteException e) {
+        } catch (RemoteException | UnsupportedOperationException e) {
         }
         return null;
     }
@@ -740,7 +740,7 @@ public final class LineageHardwareManager {
                         mAIDLMap.get(FEATURE_PICTURE_ADJUSTMENT));
                 return AIDLHelper.fromAIDLHSIC(pictureAdjustment.getDefaultPictureAdjustment());
             }
-        } catch (RemoteException e) {
+        } catch (RemoteException | UnsupportedOperationException e) {
         }
         return null;
     }
@@ -759,7 +759,7 @@ public final class LineageHardwareManager {
                 pictureAdjustment.setPictureAdjustment(AIDLHelper.toAIDLHSIC(hsic));
                 return true;
             }
-        } catch (RemoteException e) {
+        } catch (RemoteException | UnsupportedOperationException e) {
         }
         return false;
     }
@@ -781,7 +781,7 @@ public final class LineageHardwareManager {
                         AIDLHelper.fromAIDLRange(pictureAdjustment.getContrastRange()),
                         AIDLHelper.fromAIDLRange(pictureAdjustment.getSaturationThresholdRange()));
             }
-        } catch (RemoteException e) {
+        } catch (RemoteException | UnsupportedOperationException e) {
         }
         return null;
     }
