@@ -67,6 +67,7 @@ public class AccessoriesController extends LineageAccessoriesFeature {
 
     // Bluetooth battery level
     private final AccessoryBluetoothBattery mBluetoothBattery;
+    private final AccessoryBluetoothName mBluetoothName;
 
     public AccessoriesController(Context context, Handler handler) {
         super(context, handler);
@@ -86,6 +87,7 @@ public class AccessoriesController extends LineageAccessoriesFeature {
 
         mBluetoothPairer = new AccessoryBluetoothPairer(context, handler);
         mBluetoothBattery = new AccessoryBluetoothBattery(context, handler);
+        mBluetoothName = new AccessoryBluetoothName(context, handler);
     }
 
     @Override
@@ -97,6 +99,7 @@ public class AccessoriesController extends LineageAccessoriesFeature {
     public void onStart() {
         mBluetoothPairer.start();
         mBluetoothBattery.start();
+        mBluetoothName.start();
         mService.start();
     }
 
@@ -116,6 +119,7 @@ public class AccessoriesController extends LineageAccessoriesFeature {
         }
         mBluetoothPairer.dump(pw);
         mBluetoothBattery.dump(pw);
+        mBluetoothName.dump(pw);
     }
 
     public IAccessory[] getAccessories() {
@@ -195,6 +199,7 @@ public class AccessoriesController extends LineageAccessoriesFeature {
             mHandler.post(() -> {
                 mBluetoothPairer.onAccessoryRemoved(accessoryId);
                 mBluetoothBattery.onAccessoryRemoved(accessoryId);
+                mBluetoothName.onAccessoryRemoved(accessoryId);
             });
         }
     }
@@ -211,6 +216,7 @@ public class AccessoriesController extends LineageAccessoriesFeature {
             mHandler.post(() -> {
                 mBluetoothPairer.onAllAccessoriesRemoved();
                 mBluetoothBattery.onAllAccessoriesRemoved();
+                mBluetoothName.onAllAccessoriesRemoved();
             });
         }
     }
@@ -225,5 +231,6 @@ public class AccessoriesController extends LineageAccessoriesFeature {
         mBluetoothPairer.onAccessoryUpdated(accessoryId, accessory.getBluetoothAddress(),
                 accessory.isCharging(), accessory.isEnabled());
         mBluetoothBattery.onAccessoryUpdated(accessoryId, accessory);
+        mBluetoothName.onAccessoryUpdated(accessoryId, accessory);
     }
 }
