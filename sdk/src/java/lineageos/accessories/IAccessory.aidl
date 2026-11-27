@@ -9,6 +9,7 @@ import lineageos.accessories.AccessoryInfo;
 import lineageos.accessories.AccessoryStatus;
 import lineageos.accessories.BatteryInfo;
 import lineageos.accessories.IAccessoryCallback;
+import lineageos.accessories.IAccessoryPairingCallback;
 
 /**
  * Interface for interacting with an accessory.
@@ -64,4 +65,32 @@ interface IAccessory {
      * @see AccessoryInfo.supportsBatteryQuerying
      */
     BatteryInfo getBatteryInfo();
+
+    /**
+     * Register a callback that will receive the status of the automatic Bluetooth pairing.
+     *
+     * Accessories reporting a Bluetooth data link are paired automatically once they're charging
+     * and enabled, e.g. an active pen attached to the device. The callback lets clients show the
+     * pairing progress and offer to retry once it failed.
+     *
+     * The callback will also receive the current pairing status as soon as it is registered.
+     *
+     * @param callback The callback to register
+     * @see PairingStatus
+     */
+    oneway void registerPairingCallback(IAccessoryPairingCallback callback);
+
+    /**
+     * Unregister a pairing callback.
+     *
+     * @param callback The callback to unregister
+     */
+    oneway void unregisterPairingCallback(IAccessoryPairingCallback callback);
+
+    /**
+     * Try to pair the accessory again after PairingStatus.FAILED, resetting the attempts count.
+     *
+     * Does nothing unless the accessory is charging, enabled and has a Bluetooth data link.
+     */
+    void retryPairing();
 }
