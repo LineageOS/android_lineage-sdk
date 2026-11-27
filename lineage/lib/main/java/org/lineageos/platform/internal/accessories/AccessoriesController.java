@@ -65,6 +65,9 @@ public class AccessoriesController extends LineageAccessoriesFeature {
     // Bluetooth pairing
     private final AccessoryBluetoothPairer mBluetoothPairer;
 
+    // Bluetooth battery level
+    private final AccessoryBluetoothBattery mBluetoothBattery;
+
     public AccessoriesController(Context context, Handler handler) {
         super(context, handler);
 
@@ -82,6 +85,7 @@ public class AccessoriesController extends LineageAccessoriesFeature {
                 this::removeAllAccessories);
 
         mBluetoothPairer = new AccessoryBluetoothPairer(context, handler);
+        mBluetoothBattery = new AccessoryBluetoothBattery(context, handler);
     }
 
     @Override
@@ -92,6 +96,7 @@ public class AccessoriesController extends LineageAccessoriesFeature {
     @Override
     public void onStart() {
         mBluetoothPairer.start();
+        mBluetoothBattery.start();
         mService.start();
     }
 
@@ -110,6 +115,7 @@ public class AccessoriesController extends LineageAccessoriesFeature {
             accessory.dump(pw);
         }
         mBluetoothPairer.dump(pw);
+        mBluetoothBattery.dump(pw);
     }
 
     public IAccessory[] getAccessories() {
@@ -186,7 +192,10 @@ public class AccessoriesController extends LineageAccessoriesFeature {
 
             mIdToAccessories.remove(accessoryId);
 
-            mHandler.post(() -> mBluetoothPairer.onAccessoryRemoved(accessoryId));
+            mHandler.post(() -> {
+                mBluetoothPairer.onAccessoryRemoved(accessoryId);
+                mBluetoothBattery.onAccessoryRemoved(accessoryId);
+            });
         }
     }
 
@@ -199,7 +208,10 @@ public class AccessoriesController extends LineageAccessoriesFeature {
 
             mIdToAccessories.clear();
 
-            mHandler.post(mBluetoothPairer::onAllAccessoriesRemoved);
+            mHandler.post(() -> {
+                mBluetoothPairer.onAllAccessoriesRemoved();
+                mBluetoothBattery.onAllAccessoriesRemoved();
+            });
         }
     }
 
@@ -212,5 +224,6 @@ public class AccessoriesController extends LineageAccessoriesFeature {
 
         mBluetoothPairer.onAccessoryUpdated(accessoryId, accessory.getBluetoothAddress(),
                 accessory.isCharging(), accessory.isEnabled());
+        mBluetoothBattery.onAccessoryUpdated(accessoryId, accessory);
     }
 }
