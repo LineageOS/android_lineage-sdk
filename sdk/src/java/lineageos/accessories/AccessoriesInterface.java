@@ -26,11 +26,10 @@ public class AccessoriesInterface {
         mContext = appContext == null ? context : appContext;
         sService = getService();
 
+        // The service is only published when an accessories feature is supported
         if (context.getPackageManager().hasSystemFeature(
                 LineageContextConstants.Features.ACCESSORIES) && sService == null) {
-            throw new RuntimeException("Unable to get AccessoriesInterfaceService. The service" +
-                    " either crashed, was not started, or the interface has been called too early" +
-                    " in SystemServer init");
+            Log.w(TAG, "AccessoriesInterfaceService is not available");
         }
     }
 
