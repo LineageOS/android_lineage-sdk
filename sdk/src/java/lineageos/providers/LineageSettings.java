@@ -3441,6 +3441,20 @@ public final class LineageSettings {
         /** @hide */
         public static final Validator TRUST_RESTRICT_USB_VALIDATOR =
                 new InclusiveIntegerRangeValidator(0, 2);
+
+        /**
+         * Whether to download XTRA satellite assistance data, independently
+         * of {@link android.provider.Settings.Global#ASSISTED_GPS_ENABLED}.
+         * If unset, the value of {@link android.provider.Settings.Global#ASSISTED_GPS_ENABLED}
+         * is used. During emergency calls XTRA is always enabled.
+         * 0 = disabled, 1 = enabled
+         *
+         * @hide
+         */
+        public static final String XTRA_ENABLED = "xtra_enabled";
+
+        /** @hide */
+        public static final Validator XTRA_ENABLED_VALIDATOR = sBooleanValidator;
         // endregion
 
         /**
@@ -3471,6 +3485,7 @@ public final class LineageSettings {
                 new ArrayMap<String, Validator>();
         static {
             VALIDATORS.put(TRUST_RESTRICT_USB, TRUST_RESTRICT_USB_VALIDATOR);
+            VALIDATORS.put(XTRA_ENABLED, XTRA_ENABLED_VALIDATOR);
             VALIDATORS.put(__MAGICAL_TEST_PASSING_ENABLER,
                     __MAGICAL_TEST_PASSING_ENABLER_VALIDATOR);
         };
