@@ -10,11 +10,6 @@ import android.bluetooth.BluetoothDevice;
 import android.bluetooth.BluetoothHidHost;
 import android.bluetooth.BluetoothManager;
 import android.bluetooth.BluetoothProfile;
-import android.bluetooth.le.BluetoothLeScanner;
-import android.bluetooth.le.ScanCallback;
-import android.bluetooth.le.ScanFilter;
-import android.bluetooth.le.ScanResult;
-import android.bluetooth.le.ScanSettings;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -33,14 +28,13 @@ import lineageos.accessories.PairingStatus;
 /**
  * Pairs the accessories which report their Bluetooth address once they're charging and enabled,
  * e.g. an active pen attached to the device's charger.
+ * They're bonded with directly, as they may not advertise while attached.
  * Already paired accessories get their HID profile connected instead.
  * Bluetooth is never enabled by this class, pairing is deferred until the user enables it.
  * All the methods must be called from the handler thread.
  */
 public class AccessoryBluetoothPairer implements Dumpable {
     private static final String TAG = "AccessoryBluetoothPairer";
-
-    private static final long SCAN_TIMEOUT_MS = 30_000L;
 
     private static final int MAX_PAIRING_ATTEMPTS = 3;
     private static final long RETRY_DELAY_MS = 1_000L;
@@ -59,7 +53,6 @@ public class AccessoryBluetoothPairer implements Dumpable {
     private final Map<String, String> mChargingAccessories = new HashMap<>();
 
     // Bluetooth address -> state
-    private final Map<String, Scan> mScans = new HashMap<>();
     private final Map<String, Runnable> mRetries = new HashMap<>();
     private final Map<String, Integer> mPairingAttempts = new HashMap<>();
 
@@ -105,54 +98,6 @@ public class AccessoryBluetoothPairer implements Dumpable {
             mHandler.post(() -> mHidHost = null);
         }
     };
-
-    private final class Scan extends ScanCallback {
-        final String mAddress;
-        final Runnable mTimeout;
-
-        Scan(String address) {
-            mAddress = address;
-            mTimeout = () -> {
-                Log.w(TAG, mAddress + " not found");
-                stopScan(mAddress);
-                retryPairing(mAddress);
-            };
-        }
-
-        @Override
-        public void onScanResult(int callbackType, ScanResult result) {
-            mHandler.post(() -> {
-                if (mScans.get(mAddress) != this) {
-                    return;
-                }
-                stopScan(mAddress);
-
-                BluetoothDevice device = result.getDevice();
-                if (device.getBondState() != BluetoothDevice.BOND_NONE) {
-                    pairIfNeeded(mAddress);
-                    return;
-                }
-                Log.i(TAG, "Bonding with " + mAddress + ", attempt "
-                        + mPairingAttempts.getOrDefault(mAddress, 0));
-                if (!device.createBond(BluetoothDevice.TRANSPORT_LE)) {
-                    Log.e(TAG, "createBond failed for " + mAddress);
-                    retryPairing(mAddress);
-                }
-            });
-        }
-
-        @Override
-        public void onScanFailed(int errorCode) {
-            mHandler.post(() -> {
-                if (mScans.get(mAddress) != this) {
-                    return;
-                }
-                Log.e(TAG, "Scan for " + mAddress + " failed: " + errorCode);
-                stopScan(mAddress);
-                retryPairing(mAddress);
-            });
-        }
-    }
 
     public AccessoryBluetoothPairer(Context context, Handler handler, Listener listener) {
         mContext = context;
@@ -232,7 +177,6 @@ public class AccessoryBluetoothPairer implements Dumpable {
     public void dump(PrintWriter pw) {
         pw.println("AccessoryBluetoothPairer:");
         pw.println("  Charging accessories: " + mChargingAccessories);
-        pw.println("  Scanning for: " + mScans.keySet());
         pw.println("  Pairing attempts: " + mPairingAttempts);
         pw.println("  HID host connected: " + (mHidHost != null));
     }
@@ -269,7 +213,7 @@ public class AccessoryBluetoothPairer implements Dumpable {
     }
 
     private void pairIfNeeded(String address) {
-        if (!mChargingAccessories.containsValue(address) || mScans.containsKey(address)) {
+        if (!mChargingAccessories.containsValue(address)) {
             return;
         }
 
@@ -299,28 +243,13 @@ public class AccessoryBluetoothPairer implements Dumpable {
         }
         mPairingAttempts.put(address, attempts + 1);
 
-        BluetoothLeScanner scanner = adapter.getBluetoothLeScanner();
-        if (scanner == null) {
-            Log.e(TAG, "LE scanner unavailable");
-            setPairingStatus(address, PairingStatus.FAILED);
-            return;
-        }
-
         setPairingStatus(address, PairingStatus.PAIRING);
 
-        Scan scan = new Scan(address);
-        mScans.put(address, scan);
-
-        Log.d(TAG, "Scanning for " + address);
-        List<ScanFilter> filters = new ArrayList<>();
-        filters.add(new ScanFilter.Builder().setDeviceAddress(address).build());
-        scanner.startScan(filters,
-                new ScanSettings.Builder()
-                        .setScanMode(ScanSettings.SCAN_MODE_LOW_LATENCY)
-                        .setReportDelay(0L)
-                        .build(),
-                scan);
-        mHandler.postDelayed(scan.mTimeout, SCAN_TIMEOUT_MS);
+        Log.i(TAG, "Bonding with " + address + ", attempt " + (attempts + 1));
+        if (!device.createBond(BluetoothDevice.TRANSPORT_LE)) {
+            Log.e(TAG, "createBond failed for " + address);
+            retryPairing(address);
+        }
     }
 
     // Make sure that the HID profile of an already paired accessory gets connected
@@ -356,21 +285,6 @@ public class AccessoryBluetoothPairer implements Dumpable {
         Runnable retry = mRetries.remove(address);
         if (retry != null) {
             mHandler.removeCallbacks(retry);
-        }
-        stopScan(address);
-    }
-
-    private void stopScan(String address) {
-        Scan scan = mScans.remove(address);
-        if (scan == null) {
-            return;
-        }
-        mHandler.removeCallbacks(scan.mTimeout);
-
-        BluetoothAdapter adapter = getAdapter();
-        BluetoothLeScanner scanner = adapter != null ? adapter.getBluetoothLeScanner() : null;
-        if (scanner != null) {
-            scanner.stopScan(scan);
         }
     }
 
