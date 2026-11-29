@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e59e20eb_1d68efce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2026-11-29T11:20:32Z",
+      "side": 1,
+      "message": "This looks better: https://review.lineageos.org/c/LineageOS/android_frameworks_base/+/515380/",
+      "revId": "a8ed2cf84203944ee0e7612f7c6220f8cd15e023",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
