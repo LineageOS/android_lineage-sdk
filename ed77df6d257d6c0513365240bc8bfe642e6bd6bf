@@ -16,6 +16,24 @@
       "message": "What is the point of doing this if the SystemUI one already looks much nicer?",
       "revId": "ed77df6d257d6c0513365240bc8bfe642e6bd6bf",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb70a379_ddc60a61",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 25732
+      },
+      "writtenOn": "2026-11-29T22:27:20Z",
+      "side": 1,
+      "message": "Yeah, I don\u0027t understand it",
+      "parentUuid": "123c7822_59d7e76d",
+      "revId": "ed77df6d257d6c0513365240bc8bfe642e6bd6bf",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
