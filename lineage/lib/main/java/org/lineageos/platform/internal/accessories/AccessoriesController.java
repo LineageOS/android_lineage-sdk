@@ -69,6 +69,9 @@ public class AccessoriesController extends LineageAccessoriesFeature {
     private final AccessoryBluetoothBattery mBluetoothBattery;
     private final AccessoryBluetoothName mBluetoothName;
 
+    // Bluetooth firmware version
+    private final AccessoryBluetoothFirmwareVersion mBluetoothFirmwareVersion;
+
     public AccessoriesController(Context context, Handler handler) {
         super(context, handler);
 
@@ -89,6 +92,7 @@ public class AccessoriesController extends LineageAccessoriesFeature {
                 this::onPairingStatusChanged);
         mBluetoothBattery = new AccessoryBluetoothBattery(context, handler);
         mBluetoothName = new AccessoryBluetoothName(context, handler);
+        mBluetoothFirmwareVersion = new AccessoryBluetoothFirmwareVersion(context, handler);
     }
 
     @Override
@@ -101,6 +105,7 @@ public class AccessoriesController extends LineageAccessoriesFeature {
         mBluetoothPairer.start();
         mBluetoothBattery.start();
         mBluetoothName.start();
+        mBluetoothFirmwareVersion.start();
         mService.start();
     }
 
@@ -121,6 +126,7 @@ public class AccessoriesController extends LineageAccessoriesFeature {
         mBluetoothPairer.dump(pw);
         mBluetoothBattery.dump(pw);
         mBluetoothName.dump(pw);
+        mBluetoothFirmwareVersion.dump(pw);
     }
 
     public IAccessory[] getAccessories() {
@@ -202,6 +208,7 @@ public class AccessoriesController extends LineageAccessoriesFeature {
                 mBluetoothPairer.onAccessoryRemoved(accessoryId);
                 mBluetoothBattery.onAccessoryRemoved(accessoryId);
                 mBluetoothName.onAccessoryRemoved(accessoryId);
+                mBluetoothFirmwareVersion.onAccessoryRemoved(accessoryId);
             });
         }
     }
@@ -219,6 +226,7 @@ public class AccessoriesController extends LineageAccessoriesFeature {
                 mBluetoothPairer.onAllAccessoriesRemoved();
                 mBluetoothBattery.onAllAccessoriesRemoved();
                 mBluetoothName.onAllAccessoriesRemoved();
+                mBluetoothFirmwareVersion.onAllAccessoriesRemoved();
             });
         }
     }
@@ -234,6 +242,7 @@ public class AccessoriesController extends LineageAccessoriesFeature {
                 accessory.isCharging(), accessory.isEnabled());
         mBluetoothBattery.onAccessoryUpdated(accessoryId, accessory);
         mBluetoothName.onAccessoryUpdated(accessoryId, accessory);
+        mBluetoothFirmwareVersion.onAccessoryUpdated(accessoryId, accessory);
     }
 
     // Called on the handler thread

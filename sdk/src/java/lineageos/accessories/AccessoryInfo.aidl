@@ -51,6 +51,13 @@ parcelable AccessoryInfo {
     @nullable String displayId;
 
     /**
+     * The firmware version of the accessory, if known.
+     * If the accessory has a Bluetooth data link, the firmware revision reported by its Device
+     * Information Service replaces this value.
+     */
+    @nullable String firmwareVersion;
+
+    /**
      * Whether the accessory can be enabled or disabled while connected.
      * If true, IAccessory.setEnabled should be implemented.
      */
