@@ -34,6 +34,23 @@
       "parentUuid": "123c7822_59d7e76d",
       "revId": "ed77df6d257d6c0513365240bc8bfe642e6bd6bf",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d17e5b5_7b07c339",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 34519
+      },
+      "writtenOn": "2026-11-30T02:54:36Z",
+      "side": 1,
+      "message": "Agreed, was something that was supposed to be local-only patch for something that i was testing, killing it",
+      "revId": "ed77df6d257d6c0513365240bc8bfe642e6bd6bf",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
