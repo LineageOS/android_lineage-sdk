@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a707ff5_e6411b9d",
+        "filename": "sdk/src/java/lineageos/accessories/IAccessory.aidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 25732
+      },
+      "writtenOn": "2026-11-30T18:29:17Z",
+      "side": 1,
+      "message": "Documentation",
+      "revId": "22c4b03a4e0d3c5a1459b8327e62e24e7efbb0c0",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c908704_fcea9401",
+        "filename": "sdk/src/java/lineageos/accessories/IAccessory.aidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 25732
+      },
+      "writtenOn": "2026-11-30T18:29:17Z",
+      "side": 1,
+      "message": "Documentation",
+      "revId": "22c4b03a4e0d3c5a1459b8327e62e24e7efbb0c0",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "255d8a28_a604d158",
+        "filename": "sdk/src/java/lineageos/accessories/IAccessoryPairingCallback.aidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 25732
+      },
+      "writtenOn": "2026-11-30T18:29:17Z",
+      "side": 1,
+      "message": "Documentation: When is this interface used?",
+      "revId": "22c4b03a4e0d3c5a1459b8327e62e24e7efbb0c0",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
