@@ -41,6 +41,7 @@ public class Accessory implements Dumpable {
     // Bluetooth data
     private final Object mInfoLock = new Object();
     private volatile String mBluetoothName;
+    private volatile String mBluetoothFirmwareVersion;
     private volatile byte mPairingStatus = PairingStatus.IDLE;
 
     // Callbacks
@@ -62,7 +63,7 @@ public class Accessory implements Dumpable {
             AccessoryInfo info;
             synchronized (mInfoLock) {
                 mVendorAccessoryInfo = toFwk(accessoryInfo);
-                info = withDisplayName(mVendorAccessoryInfo, mBluetoothName);
+                info = withBluetoothData(mVendorAccessoryInfo);
                 mAccessoryInfo = info;
             }
 
@@ -114,8 +115,7 @@ public class Accessory implements Dumpable {
         @Override
         public AccessoryInfo getAccessoryInfo() {
             try {
-                return withDisplayName(
-                        toFwk(mAccessoryInterface.getAccessoryInfo()), mBluetoothName);
+                return withBluetoothData(toFwk(mAccessoryInterface.getAccessoryInfo()));
             } catch (RemoteException e) {
                 AccessoryInfo info = mAccessoryInfo;
                 if (info == null) {
@@ -269,12 +269,38 @@ public class Accessory implements Dumpable {
             if (mVendorAccessoryInfo == null) {
                 return;
             }
-            info = withDisplayName(mVendorAccessoryInfo, newName);
+            info = withBluetoothData(mVendorAccessoryInfo);
             mAccessoryInfo = info;
         }
 
         mCallbacks.forEachCallback(callback -> callback.onAccessoryInfoUpdated(info));
         mOnUpdated.accept(this);
+    }
+
+    /**
+     * Sets the firmware version read over Bluetooth, which replaces the one provided by the HAL
+     * when not empty.
+     */
+    public void setBluetoothFirmwareVersion(String firmwareVersion) {
+        String newVersion = TextUtils.isEmpty(firmwareVersion) ? null : firmwareVersion;
+        AccessoryInfo info;
+        synchronized (mInfoLock) {
+            if (Objects.equals(newVersion, mBluetoothFirmwareVersion)) {
+                return;
+            }
+            mBluetoothFirmwareVersion = newVersion;
+            if (mVendorAccessoryInfo == null) {
+                return;
+            }
+            info = withBluetoothData(mVendorAccessoryInfo);
+            mAccessoryInfo = info;
+        }
+
+        mCallbacks.forEachCallback(callback -> callback.onAccessoryInfoUpdated(info));
+    }
+
+    public boolean hasBluetoothFirmwareVersion() {
+        return mBluetoothFirmwareVersion != null;
     }
 
     public void setPairingStatus(byte status) {
@@ -309,6 +335,7 @@ public class Accessory implements Dumpable {
             pw.println("  Display name: " + info.displayName);
             pw.println("  Bluetooth name: " + mBluetoothName);
             pw.println("  Charging: " + info.isCharging);
+            pw.println("  Firmware version: " + info.firmwareVersion);
             DataLinkInfo dataLink = info.dataLink;
             pw.println("  Data link: " + (dataLink != null
                     ? dataLinkTypeToString(dataLink.type) + " " + dataLink.id : "none"));
@@ -329,8 +356,10 @@ public class Accessory implements Dumpable {
         return a.status == b.status && a.levelPercentage == b.levelPercentage;
     }
 
-    private static AccessoryInfo withDisplayName(AccessoryInfo info, String displayName) {
-        if (displayName == null) {
+    private AccessoryInfo withBluetoothData(AccessoryInfo info) {
+        String displayName = mBluetoothName;
+        String firmwareVersion = mBluetoothFirmwareVersion;
+        if (displayName == null && firmwareVersion == null) {
             return info;
         }
 
@@ -338,8 +367,9 @@ public class Accessory implements Dumpable {
         copy.id = info.id;
         copy.type = info.type;
         copy.isPersistent = info.isPersistent;
-        copy.displayName = displayName;
+        copy.displayName = displayName != null ? displayName : info.displayName;
         copy.displayId = info.displayId;
+        copy.firmwareVersion = firmwareVersion != null ? firmwareVersion : info.firmwareVersion;
         copy.supportsToggling = info.supportsToggling;
         copy.supportsBatteryQuerying = info.supportsBatteryQuerying;
         copy.isCharging = info.isCharging;
@@ -415,6 +445,7 @@ public class Accessory implements Dumpable {
         fwk.isPersistent = info.isPersistent;
         fwk.displayName = info.displayName;
         fwk.displayId = info.displayId;
+        fwk.firmwareVersion = info.firmwareVersion;
         fwk.supportsToggling = info.supportsToggling;
         fwk.supportsBatteryQuerying = info.supportsBatteryQuerying;
         fwk.isCharging = info.isCharging;
