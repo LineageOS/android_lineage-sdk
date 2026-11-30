@@ -16,6 +16,24 @@
       "message": "Do we want this squashed?",
       "revId": "0463e4159ef4fee33fd3bce67bed9cc8517d0b10",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "453d1390_b406a677",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 25732
+      },
+      "writtenOn": "2026-11-30T23:48:38Z",
+      "side": 1,
+      "message": "Fine for me either way",
+      "parentUuid": "83b5447c_f1e342a7",
+      "revId": "0463e4159ef4fee33fd3bce67bed9cc8517d0b10",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
