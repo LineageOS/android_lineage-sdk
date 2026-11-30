@@ -16,6 +16,23 @@
       "message": "This looks better: https://review.lineageos.org/c/LineageOS/android_frameworks_base/+/515380/",
       "revId": "a8ed2cf84203944ee0e7612f7c6220f8cd15e023",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "452447e7_7e361ef9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2026-11-30T09:09:10Z",
+      "side": 1,
+      "message": "SystemUI popup notification looks much better. Let\u0027s keep that instead.",
+      "revId": "a8ed2cf84203944ee0e7612f7c6220f8cd15e023",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
