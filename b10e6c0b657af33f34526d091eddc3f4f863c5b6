@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "db29218a_7f7f61f7",
+        "filename": "sdk/src/java/lineageos/providers/LineageSettings.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 2231,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2026-12-01T00:40:11Z",
+      "side": 1,
+      "message": "Fits one line, doesn\u0027t it?",
+      "range": {
+        "startLine": 2230,
+        "startChar": 12,
+        "endLine": 2231,
+        "endChar": 55
+      },
+      "revId": "b10e6c0b657af33f34526d091eddc3f4f863c5b6",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
