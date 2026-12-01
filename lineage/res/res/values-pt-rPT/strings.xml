@@ -85,4 +85,8 @@
     <string name="charging_control_notification_content_limit_reached">A bateria foi carregada até %1$d%%</string>
     <string name="charging_control_notification_content_target">A bateria estará totalmente carregada às %1$s</string>
     <string name="charging_control_notification_content_target_reached">A bateria está carregada</string>
+    <string name="keyhandler_name_tv">TV</string>
+    <string name="keyhandler_name_settings">Definições</string>
+    <string name="keyhandler_name_input">Entrada</string>
+    <string name="keyhandler_name_apps">Aplicações</string>
 </resources>

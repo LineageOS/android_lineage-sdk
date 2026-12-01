@@ -85,4 +85,8 @@
     <string name="charging_control_notification_content_limit_reached">电池已充电 %1$d%%</string>
     <string name="charging_control_notification_content_target">电池将在 %1$s 完全充满</string>
     <string name="charging_control_notification_content_target_reached">电池已充满</string>
+    <string name="keyhandler_name_tv">电视</string>
+    <string name="keyhandler_name_settings">设置</string>
+    <string name="keyhandler_name_input">输入</string>
+    <string name="keyhandler_name_apps">应用</string>
 </resources>

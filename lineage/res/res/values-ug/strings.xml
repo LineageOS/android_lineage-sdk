@@ -85,4 +85,8 @@
     <string name="charging_control_notification_content_limit_reached">توكدان %1$d%% توكلاندى</string>
     <string name="charging_control_notification_content_target">%1$s توكداننىڭ توكى لىقلىنىدۇ</string>
     <string name="charging_control_notification_content_target_reached">توكدان توكلاندى</string>
+    <string name="keyhandler_name_tv">تېلېۋىزور</string>
+    <string name="keyhandler_name_settings">تەڭشەك</string>
+    <string name="keyhandler_name_input">كىرگۈز</string>
+    <string name="keyhandler_name_apps">ئەپ</string>
 </resources>

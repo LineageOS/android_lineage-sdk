@@ -85,4 +85,8 @@
     <string name="charging_control_notification_content_limit_reached">バッテリーは %1$d%% まで充電されています</string>
     <string name="charging_control_notification_content_target">バッテリーは %1$s に完全に充電されます</string>
     <string name="charging_control_notification_content_target_reached">バッテリーを充電しました</string>
+    <string name="keyhandler_name_tv">TV</string>
+    <string name="keyhandler_name_settings">設定</string>
+    <string name="keyhandler_name_input">入力</string>
+    <string name="keyhandler_name_apps">アプリ</string>
 </resources>

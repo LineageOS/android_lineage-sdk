@@ -85,4 +85,8 @@
     <string name="charging_control_notification_content_limit_reached">Baterija je napolnjena do %1$d%%</string>
     <string name="charging_control_notification_content_target">Baterija bo popolnoma napolnjena ob %1$s</string>
     <string name="charging_control_notification_content_target_reached">Baterija je napolnjena</string>
+    <string name="keyhandler_name_tv">Televizor</string>
+    <string name="keyhandler_name_settings">Nastavitve</string>
+    <string name="keyhandler_name_input">Vhod</string>
+    <string name="keyhandler_name_apps">Aplikacije</string>
 </resources>

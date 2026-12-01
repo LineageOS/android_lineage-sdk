@@ -85,4 +85,8 @@
     <string name="charging_control_notification_content_limit_reached">Bateria este încărcată la %1$d%%</string>
     <string name="charging_control_notification_content_target">Bateria va fi încărcată complet la %1$s</string>
     <string name="charging_control_notification_content_target_reached">Bateria este încărcată</string>
+    <string name="keyhandler_name_tv">TV</string>
+    <string name="keyhandler_name_settings">Setări</string>
+    <string name="keyhandler_name_input">Intrare</string>
+    <string name="keyhandler_name_apps">Aplicații</string>
 </resources>
