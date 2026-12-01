@@ -10,6 +10,7 @@ import android.text.TextUtils;
 
 import java.io.PrintWriter;
 import java.util.Objects;
+import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 import lineageos.accessories.AccessoryInfo;
@@ -31,6 +32,7 @@ public class Accessory implements Dumpable {
     private final vendor.lineage.accessories.IAccessory mAccessoryInterface;
     private final Consumer<Accessory> mOnUpdated;
     private final Consumer<Accessory> mOnRetryPairing;
+    private final BiConsumer<Accessory, Boolean> mOnSetEnabled;
 
     // Vendor data
     private volatile AccessoryInfo mVendorAccessoryInfo;
@@ -156,6 +158,7 @@ public class Accessory implements Dumpable {
             } catch (RemoteException e) {
                 throw new IllegalStateException("Accessory is not available", e);
             }
+            mOnSetEnabled.accept(Accessory.this, enabled);
         }
 
         @Override
@@ -189,11 +192,12 @@ public class Accessory implements Dumpable {
     };
 
     private Accessory(vendor.lineage.accessories.IAccessory accessoryInterface,
-            Consumer<Accessory> onUpdated, Consumer<Accessory> onRetryPairing)
-            throws RemoteException {
+            Consumer<Accessory> onUpdated, Consumer<Accessory> onRetryPairing,
+            BiConsumer<Accessory, Boolean> onSetEnabled) throws RemoteException {
         mAccessoryInterface = accessoryInterface;
         mOnUpdated = onUpdated;
         mOnRetryPairing = onRetryPairing;
+        mOnSetEnabled = onSetEnabled;
 
         // Set the callback, this will also populate the accessory data
         mAccessoryInterface.setCallback(mAccessoryCallback);
@@ -203,11 +207,13 @@ public class Accessory implements Dumpable {
      * @param accessoryInterface The vendor accessory
      * @param onUpdated Called on the binder thread when the info or the status changes
      * @param onRetryPairing Called on the binder thread when a client asks to retry pairing
+     * @param onSetEnabled Called on the binder thread once a client enabled or disabled the
+     *                     accessory
      */
     public static Accessory from(vendor.lineage.accessories.IAccessory accessoryInterface,
-            Consumer<Accessory> onUpdated, Consumer<Accessory> onRetryPairing)
-            throws RemoteException {
-        return new Accessory(accessoryInterface, onUpdated, onRetryPairing);
+            Consumer<Accessory> onUpdated, Consumer<Accessory> onRetryPairing,
+            BiConsumer<Accessory, Boolean> onSetEnabled) throws RemoteException {
+        return new Accessory(accessoryInterface, onUpdated, onRetryPairing, onSetEnabled);
     }
 
     public IAccessory asInterface() {

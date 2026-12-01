@@ -6,12 +6,15 @@
 package org.lineageos.platform.internal.accessories;
 
 import android.content.Context;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Binder;
+import android.os.Environment;
 import android.os.Handler;
 import android.os.RemoteException;
 import android.util.Log;
 
+import java.io.File;
 import java.io.PrintWriter;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -30,6 +33,10 @@ public class AccessoriesController extends LineageAccessoriesFeature {
     // Accessories
     private final Map<String, Accessory> mIdToAccessories = new ConcurrentHashMap<>();
     private final Object mAccessoriesLock = new Object();
+
+    // Accessory ID -> whether the user enabled it, restored once it gets added. Accessories get
+    // added before the user unlocks the device, so keep it out of credential encrypted storage.
+    private final SharedPreferences mEnabledPrefs;
 
     // Vendor accessories callback
     private final vendor.lineage.accessories.IAccessoriesCallback mAccessoriesCallback =
@@ -74,6 +81,10 @@ public class AccessoriesController extends LineageAccessoriesFeature {
 
     public AccessoriesController(Context context, Handler handler) {
         super(context, handler);
+
+        mEnabledPrefs = context.createDeviceProtectedStorageContext().getSharedPreferences(
+                new File(Environment.getDataSystemDirectory(), "accessories.xml"),
+                Context.MODE_PRIVATE);
 
         mService = new VendorInterfaceManager<>(
                 vendor.lineage.accessories.IAccessories.DESCRIPTOR + "/default",
@@ -123,6 +134,7 @@ public class AccessoriesController extends LineageAccessoriesFeature {
         for (Accessory accessory : mIdToAccessories.values()) {
             accessory.dump(pw);
         }
+        pw.println("Enabled states: " + mEnabledPrefs.getAll());
         mBluetoothPairer.dump(pw);
         mBluetoothBattery.dump(pw);
         mBluetoothName.dump(pw);
@@ -156,10 +168,12 @@ public class AccessoriesController extends LineageAccessoriesFeature {
         synchronized (mAccessoriesLock) {
             Binder.allowBlocking(accessoryInterface.asBinder());
 
+            vendor.lineage.accessories.AccessoryInfo accessoryInfo;
             String accessoryId;
             Accessory accessory;
             try {
-                accessoryId = accessoryInterface.getAccessoryInfo().id;
+                accessoryInfo = accessoryInterface.getAccessoryInfo();
+                accessoryId = accessoryInfo.id;
 
                 if (mIdToAccessories.containsKey(accessoryId)) {
                     Log.w(TAG, "Adding already present accessory, assuming same interface");
@@ -168,13 +182,24 @@ public class AccessoriesController extends LineageAccessoriesFeature {
 
                 accessory = Accessory.from(accessoryInterface,
                         updated -> mHandler.post(() -> onAccessoryUpdated(accessoryId, updated)),
-                        retried -> mHandler.post(() -> onRetryPairing(accessoryId, retried)));
+                        retried -> mHandler.post(() -> onRetryPairing(accessoryId, retried)),
+                        (toggled, enabled) -> mHandler.post(
+                                () -> onSetEnabled(accessoryId, toggled, enabled)));
             } catch (RemoteException e) {
                 Log.e(TAG, "Failed to add accessory", e);
                 return;
             }
 
             mIdToAccessories.put(accessoryId, accessory);
+
+            if (accessoryInfo.supportsToggling && mEnabledPrefs.contains(accessoryId)) {
+                boolean enabled = mEnabledPrefs.getBoolean(accessoryId, true);
+                try {
+                    accessoryInterface.setEnabled(enabled);
+                } catch (RemoteException | RuntimeException e) {
+                    Log.e(TAG, "Failed to restore the enabled state of " + accessoryId, e);
+                }
+            }
 
             mCallbacks.forEachCallback(callback ->
                     callback.onAccessoryAdded(accessory.asInterface()));
@@ -243,6 +268,15 @@ public class AccessoriesController extends LineageAccessoriesFeature {
         mBluetoothBattery.onAccessoryUpdated(accessoryId, accessory);
         mBluetoothName.onAccessoryUpdated(accessoryId, accessory);
         mBluetoothFirmwareVersion.onAccessoryUpdated(accessoryId, accessory);
+    }
+
+    // Called on the handler thread
+    private void onSetEnabled(String accessoryId, Accessory accessory, boolean enabled) {
+        if (mIdToAccessories.get(accessoryId) != accessory) {
+            return;
+        }
+
+        mEnabledPrefs.edit().putBoolean(accessoryId, enabled).apply();
     }
 
     // Called on the handler thread
