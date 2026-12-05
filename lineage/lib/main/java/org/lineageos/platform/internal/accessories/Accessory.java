@@ -7,6 +7,7 @@ package org.lineageos.platform.internal.accessories;
 
 import android.os.RemoteException;
 import android.text.TextUtils;
+import android.util.Log;
 
 import java.io.PrintWriter;
 import java.util.Objects;
@@ -29,6 +30,8 @@ import lineageos.accessories.PairingStatus;
  * vendor.lineage.accessories.IAccessory <-> lineageos.accessories.IAccessory
  */
 public class Accessory implements Dumpable {
+    private static final String TAG = "Accessory";
+
     private final vendor.lineage.accessories.IAccessory mAccessoryInterface;
     private final Consumer<Accessory> mOnUpdated;
     private final Consumer<Accessory> mOnRetryPairing;
@@ -45,6 +48,9 @@ public class Accessory implements Dumpable {
     private volatile String mBluetoothName;
     private volatile String mBluetoothFirmwareVersion;
     private volatile byte mPairingStatus = PairingStatus.IDLE;
+
+    // Data link state reported to the HAL, null until reported once
+    private volatile Boolean mDataLinkConnected;
 
     // Callbacks
     private final CallbacksManager<IAccessoryCallback> mCallbacks = new CallbacksManager<>();
@@ -234,6 +240,35 @@ public class Accessory implements Dumpable {
         return info.dataLink.id;
     }
 
+    /**
+     * @return The data link reported by the HAL, null if none
+     */
+    public DataLinkInfo getDataLink() {
+        AccessoryInfo info = mAccessoryInfo;
+        if (info == null || info.dataLink == null || TextUtils.isEmpty(info.dataLink.id)) {
+            return null;
+        }
+        return info.dataLink;
+    }
+
+    /**
+     * Tells the HAL whether the data link of the accessory is connected, if it changed.
+     */
+    public void setDataLinkConnected(boolean connected) {
+        Boolean current = mDataLinkConnected;
+        if (current != null && current == connected) {
+            return;
+        }
+
+        try {
+            mAccessoryInterface.setDataLinkConnected(connected);
+        } catch (RemoteException e) {
+            Log.w(TAG, "Failed to report the data link state", e);
+            return;
+        }
+        mDataLinkConnected = connected;
+    }
+
     public boolean supportsBatteryQuerying() {
         AccessoryInfo info = mAccessoryInfo;
         return info != null && info.supportsBatteryQuerying;
@@ -348,6 +383,7 @@ public class Accessory implements Dumpable {
         }
         pw.println("  Status: " + mAccessoryStatus);
         pw.println("  Pairing status: " + mPairingStatus);
+        pw.println("  Data link connected: " + mDataLinkConnected);
         BatteryInfo batteryInfo = mBatteryInfo;
         if (batteryInfo != null) {
             pw.println("  Battery: status " + batteryInfo.status
