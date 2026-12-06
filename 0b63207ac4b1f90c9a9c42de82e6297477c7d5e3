@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28f345f0_f39b56a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 13648
+      },
+      "writtenOn": "2026-12-06T23:38:58Z",
+      "side": 1,
+      "message": "@studiokeys@blissroms.org can you check open comments?",
+      "revId": "0b63207ac4b1f90c9a9c42de82e6297477c7d5e3",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
