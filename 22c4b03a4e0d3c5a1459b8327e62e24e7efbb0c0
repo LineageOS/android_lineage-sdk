@@ -18,6 +18,24 @@
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4da4525_48e52ca5",
+        "filename": "sdk/src/java/lineageos/accessories/IAccessory.aidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 34519
+      },
+      "writtenOn": "2026-12-07T10:09:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a707ff5_e6411b9d",
+      "revId": "22c4b03a4e0d3c5a1459b8327e62e24e7efbb0c0",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8c908704_fcea9401",
@@ -35,6 +53,24 @@
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "580a571e_9d94e7e1",
+        "filename": "sdk/src/java/lineageos/accessories/IAccessory.aidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 34519
+      },
+      "writtenOn": "2026-12-07T10:09:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8c908704_fcea9401",
+      "revId": "22c4b03a4e0d3c5a1459b8327e62e24e7efbb0c0",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "255d8a28_a604d158",
@@ -48,6 +84,24 @@
       "writtenOn": "2026-11-30T18:29:17Z",
       "side": 1,
       "message": "Documentation: When is this interface used?",
+      "revId": "22c4b03a4e0d3c5a1459b8327e62e24e7efbb0c0",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44e7eba6_9d664e46",
+        "filename": "sdk/src/java/lineageos/accessories/IAccessoryPairingCallback.aidl",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 34519
+      },
+      "writtenOn": "2026-12-07T10:09:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "255d8a28_a604d158",
       "revId": "22c4b03a4e0d3c5a1459b8327e62e24e7efbb0c0",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
