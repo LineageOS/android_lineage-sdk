@@ -34,6 +34,24 @@
       "parentUuid": "5ac5d62e_ff515521",
       "revId": "2b31a76b2e33d5015b2daec43647ec52ddd0ba65",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "037c6f03_3aa60eb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 25732
+      },
+      "writtenOn": "2026-12-08T04:29:22Z",
+      "side": 1,
+      "message": "Yes, everything has been squashed, I had to rewrite a lot of stuff",
+      "parentUuid": "99e91c0a_1eb7780d",
+      "revId": "2b31a76b2e33d5015b2daec43647ec52ddd0ba65",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
