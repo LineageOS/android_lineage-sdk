@@ -16,6 +16,24 @@
       "message": "Abandon pls",
       "revId": "671df592b29762a85ac44de984d8a0d4d8947a4d",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ae670ff_15f75515",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 34519
+      },
+      "writtenOn": "2026-12-08T04:03:36Z",
+      "side": 1,
+      "message": "Same question as the previous change",
+      "parentUuid": "25c63eec_01864954",
+      "revId": "671df592b29762a85ac44de984d8a0d4d8947a4d",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
