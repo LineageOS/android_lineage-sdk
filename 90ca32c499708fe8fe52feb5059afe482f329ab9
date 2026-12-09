@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "baa825ec_a7b0a9de",
+        "filename": "sdk/src/java/lineageos/accessories/IAccessoryCallback.aidl",
+        "patchSetId": 17
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 11883
+      },
+      "writtenOn": "2026-12-09T15:53:49Z",
+      "side": 1,
+      "message": "drop?",
+      "range": {
+        "startLine": 28,
+        "startChar": 0,
+        "endLine": 28,
+        "endChar": 41
+      },
+      "revId": "90ca32c499708fe8fe52feb5059afe482f329ab9",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
