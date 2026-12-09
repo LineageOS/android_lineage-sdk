@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b8d28e_f1fb4096",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 11883
+      },
+      "writtenOn": "2026-12-09T21:38:46Z",
+      "side": 1,
+      "message": "I\u0027d make it a blanked Exception _ but \\o/",
+      "revId": "183f5332276d558be5736ba749e33be90b6098b9",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
