@@ -1650,15 +1650,6 @@ public final class LineageSettings {
                 new InclusiveIntegerRangeValidator(-3, 1);
 
         /**
-         * Did we tell the user about the trust brand and interface?
-         * @hide
-         */
-        public static final String TRUST_INTERFACE_HINTED = "trust_interface_hinted";
-
-        /** @hide */
-        public static final Validator TRUST_INTERFACE_HINTED_VALIDATOR = sBooleanValidator;
-
-        /**
          *  Enable statusbar double tap gesture on to put device to sleep
          *  0 = 0ff, 1 = on
          */
@@ -2238,7 +2229,6 @@ public final class LineageSettings {
             VALIDATORS.put(DISPLAY_COLOR_ENHANCE, DISPLAY_COLOR_ENHANCE_VALIDATOR);
             VALIDATORS.put(DISPLAY_COLOR_ADJUSTMENT, DISPLAY_COLOR_ADJUSTMENT_VALIDATOR);
             VALIDATORS.put(LIVE_DISPLAY_HINTED, LIVE_DISPLAY_HINTED_VALIDATOR);
-            VALIDATORS.put(TRUST_INTERFACE_HINTED, TRUST_INTERFACE_HINTED_VALIDATOR);
             VALIDATORS.put(DOUBLE_TAP_SLEEP_GESTURE, DOUBLE_TAP_SLEEP_GESTURE_VALIDATOR);
             VALIDATORS.put(RECENTS_SHOW_SEARCH_BAR, RECENTS_SHOW_SEARCH_BAR_VALIDATOR);
             VALIDATORS.put(NAVBAR_LEFT_IN_LANDSCAPE, NAVBAR_LEFT_IN_LANDSCAPE_VALIDATOR);

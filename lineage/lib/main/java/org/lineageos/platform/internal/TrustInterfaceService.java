@@ -11,10 +11,8 @@ import android.app.NotificationChannel;
 import android.app.NotificationManager;
 import android.app.PendingIntent;
 import android.app.admin.DevicePolicyManager;
-import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
-import android.content.IntentFilter;
 import android.content.pm.PackageManager;
 import android.os.IBinder;
 import android.os.SELinux;
@@ -43,12 +41,9 @@ public class TrustInterfaceService extends LineageSystemService {
             "ro.lineage.build.vendor_security_patch";
 
     private static final String INTENT_PARTS = "org.lineageos.lineageparts.TRUST_INTERFACE";
-    private static final String INTENT_ONBOARDING = "org.lineageos.lineageparts.TRUST_HINT";
 
     private static final String TRUST_CHANNEL_ID = "TrustInterface";
     private static final String TRUST_CHANNEL_ID_TV = "TrustInterface.tv";
-
-    private static final int ONBOARDING_NOTIFCATION_ID = 89;
 
     private Context mContext;
     private NotificationManager mNotificationManager = null;
@@ -78,13 +73,6 @@ public class TrustInterfaceService extends LineageSystemService {
         if (phase == PHASE_BOOT_COMPLETED) {
             mNotificationManager = mContext.getSystemService(NotificationManager.class);
 
-            // Onboard
-            if (!hasOnboardedUser()) {
-                postOnBoardingNotification();
-                registerLocaleChangedReceiver();
-                return;
-            }
-
             runTestInternal();
         }
     }
@@ -92,7 +80,7 @@ public class TrustInterfaceService extends LineageSystemService {
     /* Public methods implementation */
 
     private boolean postNotificationForFeatureInternal(int feature) {
-        if (!hasOnboardedUser() || !isWarningAllowed(feature)) {
+        if (!isWarningAllowed(feature)) {
             return false;
         }
 
@@ -148,33 +136,6 @@ public class TrustInterfaceService extends LineageSystemService {
     private boolean hasUsbRestrictorInternal() {
         DevicePolicyManager policyManager = mContext.getSystemService(DevicePolicyManager.class);
         return policyManager != null && policyManager.canUsbDataSignalingBeDisabled();
-    }
-
-    private boolean postOnBoardingNotification() {
-        String title = mContext.getString(R.string.trust_notification_title_onboarding);
-        String message = mContext.getString(R.string.trust_notification_content_onboarding);
-        Intent intent = new Intent(INTENT_ONBOARDING);
-        intent.setFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-
-        ActivityOptions activityOptions = ActivityOptions.makeBasic();
-        activityOptions.setPendingIntentCreatorBackgroundActivityStartMode(
-                ActivityOptions.MODE_BACKGROUND_ACTIVITY_START_ALLOWED);
-
-        PendingIntent pIntent = PendingIntent.getActivity(mContext, 0, intent,
-                PendingIntent.FLAG_IMMUTABLE, activityOptions.toBundle());
-
-        Notification.Builder notification = new Notification.Builder(mContext, TRUST_CHANNEL_ID)
-                .setContentTitle(title)
-                .setContentText(message)
-                .setStyle(new Notification.BigTextStyle().bigText(message))
-                .setAutoCancel(true)
-                .setContentIntent(pIntent)
-                .setSmallIcon(R.drawable.ic_trust)
-                .extend(new Notification.TvExtender().setChannelId(TRUST_CHANNEL_ID_TV));
-
-        createNotificationChannelIfNeeded();
-        mNotificationManager.notify(ONBOARDING_NOTIFCATION_ID, notification.build());
-        return true;
     }
 
     private int getLevelForFeatureInternal(int feature) {
@@ -331,31 +292,6 @@ public class TrustInterfaceService extends LineageSystemService {
         }
         return TrustInterface.ERROR_UNDEFINED;
     }
-
-    private boolean hasOnboardedUser() {
-        return LineageSettings.System.getInt(mContext.getContentResolver(),
-                LineageSettings.System.TRUST_INTERFACE_HINTED, 0) == 1;
-    }
-
-    private void registerLocaleChangedReceiver() {
-        IntentFilter filter = new IntentFilter(Intent.ACTION_LOCALE_CHANGED);
-        mContext.registerReceiver(mReceiver, filter);
-    }
-
-    private final BroadcastReceiver mReceiver = new BroadcastReceiver() {
-        @Override
-        public void onReceive(Context context, Intent intent) {
-            if (intent.getAction() == Intent.ACTION_LOCALE_CHANGED) {
-                if (!hasOnboardedUser()) {
-                    // When are not onboarded, we want to change the language of the notification
-                    postOnBoardingNotification();
-                } else {
-                    // We don't care anymore about language changes
-                    context.unregisterReceiver(this);
-                }
-            }
-        }
-    };
 
     /* Service */
 
