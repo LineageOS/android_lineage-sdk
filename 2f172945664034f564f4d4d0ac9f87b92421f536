@@ -16,6 +16,23 @@
       "message": "Kill the strings too?",
       "revId": "2f172945664034f564f4d4d0ac9f87b92421f536",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68245e3_7832c230",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 10067
+      },
+      "writtenOn": "2026-12-10T14:52:08Z",
+      "side": 1,
+      "message": "ah, forgot about sdk strings, will do that in a bit",
+      "revId": "2f172945664034f564f4d4d0ac9f87b92421f536",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
