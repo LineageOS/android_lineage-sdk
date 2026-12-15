@@ -71,8 +71,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Sigurece dal sisteme</string>
     <string name="trust_notification_content_selinux">SELinux nol è imponût, la sigurece e je stade indebilide</string>
     <string name="trust_notification_content_keys">Cheste compilazion e je stade firmade cun clâfs publichis</string>
-    <string name="trust_notification_title_onboarding">Scuvierç Trust</string>
-    <string name="trust_notification_content_onboarding">Viôt cemût sigurâti che il to dispositîf al sedi sigûr</string>
     <string name="trust_notification_action_manage">Gjestìs i avîs</string>
     <string name="charging_control_notification_channel">Control de cjarie</string>
     <string name="charging_control_notification_title">Control de cjarie</string>

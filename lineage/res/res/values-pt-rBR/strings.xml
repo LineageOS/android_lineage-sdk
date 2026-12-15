@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Segurança do sistema</string>
     <string name="trust_notification_content_selinux">O SELinux não está sendo aplicado, sua segurança foi enfraquecida.</string>
     <string name="trust_notification_content_keys">Esta compilação foi assinada com chaves públicas</string>
-    <string name="trust_notification_title_onboarding">Conheça o Trust</string>
-    <string name="trust_notification_content_onboarding">Saiba como garantir a segurança do seu dispositivo</string>
     <string name="trust_notification_action_manage">Gerenciar alertas</string>
     <string name="charging_control_notification_channel">Controle de carregamento</string>
     <string name="charging_control_notification_title">Controle de carregamento</string>

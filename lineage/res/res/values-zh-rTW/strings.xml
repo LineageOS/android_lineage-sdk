@@ -71,8 +71,6 @@
     <string name="trust_notification_title_security">信任 \u2022 系統安全性</string>
     <string name="trust_notification_content_selinux">SELinux 未在執行工作，您的安全性已被削弱</string>
     <string name="trust_notification_content_keys">此版本使用公開金鑰簽名</string>
-    <string name="trust_notification_title_onboarding">探索信任</string>
-    <string name="trust_notification_content_onboarding">了解如何確保您的裝置安全</string>
     <string name="trust_notification_action_manage">管理警告</string>
     <string name="charging_control_notification_channel">充電控制</string>
     <string name="charging_control_notification_title">充電控制</string>

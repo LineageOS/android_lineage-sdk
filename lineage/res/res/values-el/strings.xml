@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Εμπιστοσύνη \u2022 Ασφάλεια συστήματος</string>
     <string name="trust_notification_content_selinux">Οι κανόνες SELinux δεν επιβάλλονται, η ασφάλειά σας έχει αποδυναμωθεί</string>
     <string name="trust_notification_content_keys">Αυτό το build υπογράφηκε με δημόσια κλειδιά</string>
-    <string name="trust_notification_title_onboarding">Ανακαλύψτε την Εμπιστοσύνη</string>
-    <string name="trust_notification_content_onboarding">Μάθετε πώς μπορείτε να βεβαιωθείτε ότι η συσκευή σας είναι ασφαλής</string>
     <string name="trust_notification_action_manage">Διαχείριση ειδοποιήσεων</string>
     <string name="charging_control_notification_channel">Έλεγχος φόρτισης</string>
     <string name="charging_control_notification_title">Έλεγχος φόρτισης</string>

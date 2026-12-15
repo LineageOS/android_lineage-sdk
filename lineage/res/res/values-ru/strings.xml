@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Безопасность системы</string>
     <string name="trust_notification_content_selinux">SELinux не в принудительном режиме. Ваша безопасность под угрозой</string>
     <string name="trust_notification_content_keys">Эта сборка подписана открытыми ключами</string>
-    <string name="trust_notification_title_onboarding">Откройте для себя Trust</string>
-    <string name="trust_notification_content_onboarding">Узнайте, как обеспечить безопасность вашего устройства</string>
     <string name="trust_notification_action_manage">Управление оповещениями</string>
     <string name="charging_control_notification_channel">Управление зарядкой</string>
     <string name="charging_control_notification_title">Управление зарядкой</string>
@@ -85,4 +83,8 @@
     <string name="charging_control_notification_content_limit_reached">Батарея заряжена до %1$d%%</string>
     <string name="charging_control_notification_content_target">Батарея будет полностью заряжена в %1$s</string>
     <string name="charging_control_notification_content_target_reached">Батарея заряжена</string>
+    <string name="keyhandler_name_tv">ТВ</string>
+    <string name="keyhandler_name_settings">Настройки</string>
+    <string name="keyhandler_name_input">Источник сигнала</string>
+    <string name="keyhandler_name_apps">Приложения</string>
 </resources>

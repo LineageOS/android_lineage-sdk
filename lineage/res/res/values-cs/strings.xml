@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Bezpečnostní systém</string>
     <string name="trust_notification_content_selinux">Pokud SELinux není vynucený, vaše úroveň zabezpečení je oslabena</string>
     <string name="trust_notification_content_keys">Toto sestavení je podepsáno veřejnými klíči</string>
-    <string name="trust_notification_title_onboarding">Objevte Trust</string>
-    <string name="trust_notification_content_onboarding">Zjistěte, jak zajistit bezpečnost zařízení</string>
     <string name="trust_notification_action_manage">Spravovat výstrahy</string>
     <string name="charging_control_notification_channel">Kontrola nabíjení</string>
     <string name="charging_control_notification_title">Kontrola nabíjení</string>

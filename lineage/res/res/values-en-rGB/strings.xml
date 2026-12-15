@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 System security</string>
     <string name="trust_notification_content_selinux">SELinux is not enforcing, your security has been weakened</string>
     <string name="trust_notification_content_keys">This build was signed with public keys</string>
-    <string name="trust_notification_title_onboarding">Discover Trust</string>
-    <string name="trust_notification_content_onboarding">Get to know how to assure your device is safe</string>
     <string name="trust_notification_action_manage">Manage alerts</string>
     <string name="charging_control_notification_channel">Charging control</string>
     <string name="charging_control_notification_title">Charging control</string>

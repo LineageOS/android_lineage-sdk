@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 სისტემის დაცვა</string>
     <string name="trust_notification_content_selinux">SELinux არაა იძულებით მითითებული, თქვენი უსაფრთხოება შესუსტებულია</string>
     <string name="trust_notification_content_keys">ეს ანაწყობი ხელმოწერილია საჯარო გასაღებებით</string>
-    <string name="trust_notification_title_onboarding">უკეთ გაიცანით Trust</string>
-    <string name="trust_notification_content_onboarding">იხილეთ, თუ როგორ უნდა დარწმუნდეთ საკუთარი მოწყობილობის უსაფრთხოებაში</string>
     <string name="trust_notification_action_manage">ცნობების მართვა</string>
     <string name="charging_control_notification_channel">დამუხტვის მართვა</string>
     <string name="charging_control_notification_title">დამუხტვის მართვა</string>
@@ -85,4 +83,8 @@
     <string name="charging_control_notification_content_limit_reached">დამუხტულია არაუმეტეს %1$d%%</string>
     <string name="charging_control_notification_content_target">სრულად დამუხტვის დროა %1$s</string>
     <string name="charging_control_notification_content_target_reached">დამუხტულია</string>
+    <string name="keyhandler_name_tv">ტელევიზია</string>
+    <string name="keyhandler_name_settings">გამართვა</string>
+    <string name="keyhandler_name_input">შეტანა</string>
+    <string name="keyhandler_name_apps">პროგრამები</string>
 </resources>

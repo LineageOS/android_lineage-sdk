@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Seguretat del sistema</string>
     <string name="trust_notification_content_selinux">SELinux no s\'està aplicant, la vostra seguretat s\'ha debilitat</string>
     <string name="trust_notification_content_keys">Aquesta compilació s\'ha signat amb claus públiques</string>
-    <string name="trust_notification_title_onboarding">Descobriu Trust</string>
-    <string name="trust_notification_content_onboarding">Conegueu com mantenir el dispositiu segur</string>
     <string name="trust_notification_action_manage">Gestió de les alertes</string>
     <string name="charging_control_notification_channel">Control de càrrega</string>
     <string name="charging_control_notification_title">Control de càrrega</string>
@@ -85,4 +83,8 @@
     <string name="charging_control_notification_content_limit_reached">La bateria està carregada al %1$d%%</string>
     <string name="charging_control_notification_content_target">La bateria es carregarà completament en %1$s</string>
     <string name="charging_control_notification_content_target_reached">La bateria està carregada</string>
+    <string name="keyhandler_name_tv">TV</string>
+    <string name="keyhandler_name_settings">Configuració</string>
+    <string name="keyhandler_name_input">Entrada</string>
+    <string name="keyhandler_name_apps">Aplicacions</string>
 </resources>
