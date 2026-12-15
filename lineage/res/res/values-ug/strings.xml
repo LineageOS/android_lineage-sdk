@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">ئىشەنچ \u2022 بىخەتەرلىك سىستېمىسى</string>
     <string name="trust_notification_content_selinux">SELinux مەجبۇرىي ھالەتتە ئەمەس، بىخەتەرلىكىڭىز ئاجىزلىدى.</string>
     <string name="trust_notification_content_keys">بۇ نەشرى ئاممىۋى ئاچقۇچ بىلەن ئىمزالانغان</string>
-    <string name="trust_notification_title_onboarding">ئىشەنچ بايقاش</string>
-    <string name="trust_notification_content_onboarding">ئۈسكۈنىڭىزنىڭ بىخەتەرلىكىگە قانداق كاپالەتلىك قىلىدۇ</string>
     <string name="trust_notification_action_manage">ئاگاھلاندۇرۇش باشقۇرۇش</string>
     <string name="charging_control_notification_channel">توكلاش تىزگىنى</string>
     <string name="charging_control_notification_title">توكلاش تىزگىنى</string>

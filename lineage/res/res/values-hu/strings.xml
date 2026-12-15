@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Rendszerbiztonság</string>
     <string name="trust_notification_content_selinux">Ha az SELinux nem kényszerített, az Ön biztonsági szintje meggyengült</string>
     <string name="trust_notification_content_keys">Ezt a kiadást nyilvános kulcsokkal írták alá</string>
-    <string name="trust_notification_title_onboarding">Fedezze fel a Trust-ot</string>
-    <string name="trust_notification_content_onboarding">Ismerje meg, hogyan garantálhatja a készüléke biztonságát</string>
     <string name="trust_notification_action_manage">Értesítések kezelése</string>
     <string name="charging_control_notification_channel">Kontrollált töltés</string>
     <string name="charging_control_notification_title">Kontrollált töltés</string>

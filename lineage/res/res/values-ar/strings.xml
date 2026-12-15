@@ -69,7 +69,5 @@
     <string name="trust_notification_title_security">ائتمان حماية النظام</string>
     <string name="trust_notification_content_selinux">SELinux ليس فرض، تم إضعاف الأمان الخاص بك</string>
     <string name="trust_notification_content_keys">تم توقيع هذا الإصدار باستخدام مفاتيح عامة</string>
-    <string name="trust_notification_title_onboarding">اكتشف الائتمان</string>
-    <string name="trust_notification_content_onboarding">تعرف على كيفية التأكد من سلامة جهازك</string>
     <string name="trust_notification_action_manage">إدارة التنبيهات</string>
 </resources>

@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">நம்பகம் \u2022 அமைப்புப் பாதுகாப்பு</string>
     <string name="trust_notification_content_selinux">SELinux செயல்படுத்தவில்லை, உம் பாதுகாப்பு நலிவுற்றுள்ளது</string>
     <string name="trust_notification_content_keys">இக்கட்டமைப்புப் பொதுத் திறவிகளுடன் ஒப்பமிடப்பட்டது</string>
-    <string name="trust_notification_title_onboarding">நம்பகத்தைக் கண்டறிக</string>
-    <string name="trust_notification_content_onboarding">உங்கள் கருவி பாதுகாப்பாக இருப்பதை எவ்வாறு உறுதி செய்வது என்பதை அறிக</string>
     <string name="trust_notification_action_manage">விழிப்பூட்டல்களை மேலாள்க</string>
     <string name="charging_control_notification_channel">மின்னூட்டல் கட்டுப்பாடு</string>
     <string name="charging_control_notification_title">மின்னூட்டல் கட்டுப்பாடு</string>

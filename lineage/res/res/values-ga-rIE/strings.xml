@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Iontaobhas \u2022 Slándáil córais</string>
     <string name="trust_notification_content_selinux">Níl SELinux ag cur i bhfeidhm, tá do shlándáil lagaithe</string>
     <string name="trust_notification_content_keys">Síníodh an tógáil seo le heochracha poiblí</string>
-    <string name="trust_notification_title_onboarding">Aimsigh Iontaobhas</string>
-    <string name="trust_notification_content_onboarding">Faigh amach conas a chinntiú go bhfuil do ghléas sábháilte</string>
     <string name="trust_notification_action_manage">Bainistigh foláirimh</string>
     <string name="charging_control_notification_channel">Rialú muirir</string>
     <string name="charging_control_notification_title">Rialú muirir</string>
@@ -85,4 +83,8 @@
     <string name="charging_control_notification_content_limit_reached">Gearrtar ceallraí go %1$d%%</string>
     <string name="charging_control_notification_content_target">Beidh ceallraí luchtaithe go hiomlán ag %1$s</string>
     <string name="charging_control_notification_content_target_reached">Gearrtar ceallraí</string>
+    <string name="keyhandler_name_tv">Teilifís</string>
+    <string name="keyhandler_name_settings">Socruithe</string>
+    <string name="keyhandler_name_input">Ionchur</string>
+    <string name="keyhandler_name_apps">Aipeanna</string>
 </resources>

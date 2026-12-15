@@ -69,7 +69,5 @@
     <string name="trust_notification_title_security">Trust \u2022 Безбедност система</string>
     <string name="trust_notification_content_selinux">SELinux се не захтева, безбедност Вам је смањена</string>
     <string name="trust_notification_content_keys">Ова верзија је потписана јавним кључем</string>
-    <string name="trust_notification_title_onboarding">Откријте Trust</string>
-    <string name="trust_notification_content_onboarding">Сазнајте како да будете сигурни да Вам је уређај безбедан</string>
     <string name="trust_notification_action_manage">Управљајте упозорењима</string>
 </resources>

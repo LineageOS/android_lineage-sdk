@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Sécurité du système</string>
     <string name="trust_notification_content_selinux">SELinux n\'est pas appliqué : votre appareil est moins protégé</string>
     <string name="trust_notification_content_keys">Cette version a été signée avec des clés publiques</string>
-    <string name="trust_notification_title_onboarding">Découvrez Trust</string>
-    <string name="trust_notification_content_onboarding">Découvrez comment garantir la sécurité de votre appareil</string>
     <string name="trust_notification_action_manage">Gérer les alertes</string>
     <string name="charging_control_notification_channel">Contrôle de la charge</string>
     <string name="charging_control_notification_title">Contrôle de la charge</string>

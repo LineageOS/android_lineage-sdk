@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Sistem güvenliği</string>
     <string name="trust_notification_content_selinux">SELinux zorlanmıyor, güvenliğiniz zayıfladı</string>
     <string name="trust_notification_content_keys">Bu yapı ortak anahtarlarla imzalandı</string>
-    <string name="trust_notification_title_onboarding">Trust\'ı Keşfet</string>
-    <string name="trust_notification_content_onboarding">Cihazınızın güvenliğini nasıl sağlayacağınızı öğrenin</string>
     <string name="trust_notification_action_manage">Uyarıları yönet</string>
     <string name="charging_control_notification_channel">Şarj kontrolü</string>
     <string name="charging_control_notification_title">Şarj kontrolü</string>

@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Seguresa de sistema</string>
     <string name="trust_notification_content_selinux">SELinux no est ativu, sa seguresa tua s\'est indebilida</string>
     <string name="trust_notification_content_keys">Custa compilatzione est firmada cun craes pùblicas</string>
-    <string name="trust_notification_title_onboarding">Connosche Trust</string>
-    <string name="trust_notification_content_onboarding">Bide comente verificare si su dispositivu tuo est in seguresa</string>
     <string name="trust_notification_action_manage">Gesti avisos</string>
     <string name="charging_control_notification_channel">Controllu de sa càrriga</string>
     <string name="charging_control_notification_title">Controllu de sa càrriga</string>
