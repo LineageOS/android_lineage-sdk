@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Bezpieczeństwo systemu</string>
     <string name="trust_notification_content_selinux">SELinux nie jest w stanie restrykcyjnym, twoje bezpieczeństwo zostało zmniejszone</string>
     <string name="trust_notification_content_keys">Ta kompilacja została podpisana kluczami publicznymi</string>
-    <string name="trust_notification_title_onboarding">Odkryj Trust</string>
-    <string name="trust_notification_content_onboarding">Dowiedz się jak zapewnić bezpieczeństwo twojemu urządzeniu</string>
     <string name="trust_notification_action_manage">Zarządzaj ostrzeżeniami</string>
     <string name="charging_control_notification_channel">Kontrola ładowania</string>
     <string name="charging_control_notification_title">Kontrola ładowania</string>
@@ -85,4 +83,8 @@
     <string name="charging_control_notification_content_limit_reached">Bateria jest naładowana w %1$d%%</string>
     <string name="charging_control_notification_content_target">Bateria zostanie w pełni załadowana o %1$s</string>
     <string name="charging_control_notification_content_target_reached">Bateria jest naładowana</string>
+    <string name="keyhandler_name_tv">TV</string>
+    <string name="keyhandler_name_settings">Ustawienia</string>
+    <string name="keyhandler_name_input">Wejście</string>
+    <string name="keyhandler_name_apps">Aplikacje</string>
 </resources>

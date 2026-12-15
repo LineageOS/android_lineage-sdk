@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 پاراستنی سیستم</string>
     <string name="trust_notification_content_selinux">SELinux لەسەر دۆخی چەسپاندن (Enforcing) نییە، پاراستنەکەت لاواز بووە</string>
     <string name="trust_notification_content_keys">ئەم وەشانە بە کلیلی گشتی واژۆ کراوە</string>
-    <string name="trust_notification_title_onboarding">دۆزینەوەی Trust</string>
-    <string name="trust_notification_content_onboarding">بزانە چۆن دڵنیا دەبیتەوە کە ئامێرەکەت پارێزراوە</string>
     <string name="trust_notification_action_manage">بەڕێوەبردنی ئاگادارییەکان</string>
     <string name="charging_control_notification_channel">کۆنترۆڵی بارگاویکردنەوە</string>
     <string name="charging_control_notification_title">کۆنترۆڵی بارگاویکردنەوە</string>

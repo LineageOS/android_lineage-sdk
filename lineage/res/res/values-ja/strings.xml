@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 システムセキュリティ</string>
     <string name="trust_notification_content_selinux">SELinux が Enforcing ではありません。セキュリティが弱体化しています。</string>
     <string name="trust_notification_content_keys">このビルドは公開鍵で署名されています</string>
-    <string name="trust_notification_title_onboarding">Trust を知る</string>
-    <string name="trust_notification_content_onboarding">デバイスを安全に保つ方法を学ぶ</string>
     <string name="trust_notification_action_manage">警告の管理</string>
     <string name="charging_control_notification_channel">充電コントロール</string>
     <string name="charging_control_notification_title">充電コントロール</string>

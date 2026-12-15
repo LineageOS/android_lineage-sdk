@@ -69,7 +69,5 @@
     <string name="trust_notification_title_security">Trust \u2022 Bezpečnostný systém</string>
     <string name="trust_notification_content_selinux">Ak SELinux nie je vynútený, vaša úroveň zabezpečenia je oslabená</string>
     <string name="trust_notification_content_keys">Táto zostava je podpísaná s verejnými kľúčmi</string>
-    <string name="trust_notification_title_onboarding">Objavte Trust</string>
-    <string name="trust_notification_content_onboarding">Zistite, ako zabezpečiť bezpečnosť zariadenia</string>
     <string name="trust_notification_action_manage">Správa upozornení</string>
 </resources>

@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Seguranza del sistema</string>
     <string name="trust_notification_content_selinux">SELinux nun s\'impón. El preséu ta menos protexíu</string>
     <string name="trust_notification_content_keys">Esta compilación firmóse con claves públiques</string>
-    <string name="trust_notification_title_onboarding">Descubrir Trust</string>
-    <string name="trust_notification_content_onboarding">Conoz cómo caltener el preséu seguru</string>
     <string name="trust_notification_action_manage">Xestionar les alertes</string>
     <string name="charging_control_notification_channel">Control de la carga</string>
     <string name="charging_control_notification_title">Control de la carga</string>

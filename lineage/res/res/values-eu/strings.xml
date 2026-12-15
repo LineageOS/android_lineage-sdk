@@ -69,7 +69,5 @@
     <string name="trust_notification_title_security">Trust \u2022 Sistemako segurtasuna</string>
     <string name="trust_notification_content_selinux">SELinux ez dago betearazten, zure segurtasuna ahulduta dago</string>
     <string name="trust_notification_content_keys">Konpilazio hau gako publikoekin sinatu da</string>
-    <string name="trust_notification_title_onboarding">Ezagutu Trust</string>
-    <string name="trust_notification_content_onboarding">Ikasi nola baieztatu zure gailua segurua dela</string>
     <string name="trust_notification_action_manage">Kudeatu alertak</string>
 </resources>

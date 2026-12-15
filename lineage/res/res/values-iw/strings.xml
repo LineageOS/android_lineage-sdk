@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust\u2022 אבטחת המערכת</string>
     <string name="trust_notification_content_selinux">Selinux לא נאכף, האבטחה שלך נחלשה</string>
     <string name="trust_notification_content_keys">הגרסה הזו נבנתה עם מפתחות ציבוריים</string>
-    <string name="trust_notification_title_onboarding">לגלות את Trust</string>
-    <string name="trust_notification_content_onboarding">לגלות כיצד לוודא שמכשירך מאובטח</string>
     <string name="trust_notification_action_manage">נהל התראות</string>
     <string name="charging_control_notification_channel">בקרת טעינה</string>
     <string name="charging_control_notification_title">בקרת טעינה</string>
@@ -85,4 +83,8 @@
     <string name="charging_control_notification_content_limit_reached">הסוללה טעונה ל-%1$d%%</string>
     <string name="charging_control_notification_content_target">הסוללה תטען במלואה בשעה %1$s</string>
     <string name="charging_control_notification_content_target_reached">הסוללה טעונה</string>
+    <string name="keyhandler_name_tv">טלוויזיה</string>
+    <string name="keyhandler_name_settings">הגדרות</string>
+    <string name="keyhandler_name_input">קלט</string>
+    <string name="keyhandler_name_apps">אפליקציות</string>
 </resources>

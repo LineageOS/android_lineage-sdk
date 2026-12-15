@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Securitate sistem</string>
     <string name="trust_notification_content_selinux">SELinux nu este obligatoriu, securitatea dvs. a fost slăbită</string>
     <string name="trust_notification_content_keys">Acest build a fost semnat cu chei publice</string>
-    <string name="trust_notification_title_onboarding">Descoperiţi Trust</string>
-    <string name="trust_notification_content_onboarding">Aflați cum să vă asigurați că dispozitivul este în siguranță</string>
     <string name="trust_notification_action_manage">Gestionare alerte</string>
     <string name="charging_control_notification_channel">Control încărcare</string>
     <string name="charging_control_notification_title">Control încărcare</string>

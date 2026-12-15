@@ -69,7 +69,5 @@
     <string name="trust_notification_title_security">Trust \u2022 Systeembefeiliging</string>
     <string name="trust_notification_content_selinux">SELinux is net ‘strang’, de befeiliging is ferswakke</string>
     <string name="trust_notification_content_keys">Dizze build is ûndertekene mei in iepenbiere kaai</string>
-    <string name="trust_notification_title_onboarding">Untdek Trust</string>
-    <string name="trust_notification_content_onboarding">Lear hoe\'t jo de feilichheid fan jo apparaat garandearje kinne</string>
     <string name="trust_notification_action_manage">Warskôgingen beheare</string>
 </resources>

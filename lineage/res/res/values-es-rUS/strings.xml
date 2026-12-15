@@ -69,7 +69,5 @@
     <string name="trust_notification_title_security">Trust \u2022 Seguridad del sistema</string>
     <string name="trust_notification_content_selinux">SELinux no se está aplicando, su seguridad se ha reducido</string>
     <string name="trust_notification_content_keys">Esta compilación se firmó con claves públicas</string>
-    <string name="trust_notification_title_onboarding">Descubrir «Trust»</string>
-    <string name="trust_notification_content_onboarding">Sepa cómo garantizar la seguridad de su dispositivo</string>
     <string name="trust_notification_action_manage">Gestionar alertas</string>
 </resources>

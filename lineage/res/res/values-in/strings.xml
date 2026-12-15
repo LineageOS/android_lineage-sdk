@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Keamanan sistem</string>
     <string name="trust_notification_content_selinux">SELinux tidak wajib, keamanan Anda telah melemah</string>
     <string name="trust_notification_content_keys">Bentukan ini ditandatangani dengan kunci publik</string>
-    <string name="trust_notification_title_onboarding">Mengetahui Trust</string>
-    <string name="trust_notification_content_onboarding">Kenali cara memastikan perangkat Anda aman</string>
     <string name="trust_notification_action_manage">Kelola lansiran</string>
     <string name="charging_control_notification_channel">Kontrol pengisian daya</string>
     <string name="charging_control_notification_title">Kontrol pengisian daya</string>

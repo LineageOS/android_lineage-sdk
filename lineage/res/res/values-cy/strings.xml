@@ -69,8 +69,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Diogelwch system</string>
     <string name="trust_notification_content_selinux">Dyw SELinux ddim yn gorfodi. Mae dy ddiogelwch wedi\'i wanhau.</string>
     <string name="trust_notification_content_keys">Cafodd yr adeiledd hwn ei lofnodi gydag allweddau cyhoeddus</string>
-    <string name="trust_notification_title_onboarding">Darganfydda Trust</string>
-    <string name="trust_notification_content_onboarding">Dysga sut i sicrhau bod dy ddyfais yn ddiogel</string>
     <string name="trust_notification_action_manage">Rheoli rhybuddion</string>
     <string name="charging_control_notification_channel">Rheolaeth gwefru</string>
     <string name="charging_control_notification_title">Rheolaeth gwefru</string>
