@@ -71,8 +71,6 @@
     <string name="trust_notification_title_security">Trust \u2022 systemsäkerhet</string>
     <string name="trust_notification_content_selinux">Säkerhetspolicyn för SELinux är inte Enforcing, din säkerhet har försvagats</string>
     <string name="trust_notification_content_keys">Den här versionen signerades med publika nycklar</string>
-    <string name="trust_notification_title_onboarding">Utforska Trust</string>
-    <string name="trust_notification_content_onboarding">Ta reda på hur du försäkrar dig om att din enhet är säker</string>
     <string name="trust_notification_action_manage">Hantera varningar</string>
     <string name="charging_control_notification_channel">Laddningskontroll</string>
     <string name="charging_control_notification_title">Laddningskontroll</string>

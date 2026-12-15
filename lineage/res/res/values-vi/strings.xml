@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Bảo mật hệ thống</string>
     <string name="trust_notification_content_selinux">SELinux không thực thi, bảo mật của bạn đã bị suy yếu</string>
     <string name="trust_notification_content_keys">Bản dựng này đã được ký bằng khóa công khai</string>
-    <string name="trust_notification_title_onboarding">Khám phá Trust</string>
-    <string name="trust_notification_content_onboarding">Tìm hiểu cách đảm bảo thiết bị của bạn an toàn</string>
     <string name="trust_notification_action_manage">Quản lý cảnh báo</string>
     <string name="charging_control_notification_channel">Kiểm soát sạc</string>
     <string name="charging_control_notification_title">Kiểm soát sạc</string>

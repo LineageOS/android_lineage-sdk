@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">اعتماد \u2022 امنیت سیستم</string>
     <string name="trust_notification_content_selinux">SELinux در حال اجرا نیست، امنیت شما ضعیف شده</string>
     <string name="trust_notification_content_keys">این ساخت با کلیدهای عمومی امضا شده</string>
-    <string name="trust_notification_title_onboarding">اعتماد را کشف کنید</string>
-    <string name="trust_notification_content_onboarding">با نحوه اطمینان از ایمن بودن دستگاه خود آشنا شوید</string>
     <string name="trust_notification_action_manage">مدیریت هشدار‌ها</string>
     <string name="charging_control_notification_channel">کنترل شارژ</string>
     <string name="charging_control_notification_title">کنترل شارژ</string>
@@ -85,4 +83,8 @@
     <string name="charging_control_notification_content_limit_reached">باتری تا %1$d%% شارژ شده است</string>
     <string name="charging_control_notification_content_target">باتری تا %1$s کاملاً شارژ می‌شود</string>
     <string name="charging_control_notification_content_target_reached">باتری شارژ شد</string>
+    <string name="keyhandler_name_tv">تلویزیون</string>
+    <string name="keyhandler_name_settings">تنظیمات</string>
+    <string name="keyhandler_name_input">ورودی</string>
+    <string name="keyhandler_name_apps">برنامه‌ها</string>
 </resources>

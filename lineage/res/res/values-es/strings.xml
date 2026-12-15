@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Seguridad del sistema</string>
     <string name="trust_notification_content_selinux">La seguridad del dispositivo se está viendo afectada, ya que no se están aplicando las políticas de seguridad de SELinux.</string>
     <string name="trust_notification_content_keys">Esta compilación se firmó con claves públicas</string>
-    <string name="trust_notification_title_onboarding">Descubre Trust</string>
-    <string name="trust_notification_content_onboarding">Descubre cómo garantizar la seguridad de tu dispositivo</string>
     <string name="trust_notification_action_manage">Gestionar alertas</string>
     <string name="charging_control_notification_channel">Control de carga</string>
     <string name="charging_control_notification_title">Control de carga</string>

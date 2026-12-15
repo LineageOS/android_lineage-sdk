@@ -64,8 +64,6 @@
     <string name="trust_feature_name">Tillid</string>
     <string name="trust_notification_channel">Tillid advarsler</string>
     <string name="trust_notification_content_keys">Denne bygning blev underskrevet med offentlige nøgler</string>
-    <string name="trust_notification_title_onboarding">Opdag Tillid</string>
-    <string name="trust_notification_content_onboarding">Få at vide, hvordan du kan sikre din enhed er sikker</string>
     <string name="trust_notification_action_manage">Håndtér advarsler</string>
     <string name="charging_control_notification_channel">Opladningskontrol</string>
     <string name="charging_control_notification_title">Opladningskontrol</string>

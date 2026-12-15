@@ -71,8 +71,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Systeembeveiliging</string>
     <string name="trust_notification_content_selinux">SELinux staat niet in \"enforcing\", je beveiliging is verzwakt</string>
     <string name="trust_notification_content_keys">Deze build is ondertekend met openbare sleutels</string>
-    <string name="trust_notification_title_onboarding">Ontdek Trust</string>
-    <string name="trust_notification_content_onboarding">Leer hoe u de veiligheid van uw apparaat kunt garanderen</string>
     <string name="trust_notification_action_manage">Beheer waarschuwingen</string>
     <string name="charging_control_notification_channel">Oplaadcontrole</string>
     <string name="charging_control_notification_title">Oplaadcontrole</string>

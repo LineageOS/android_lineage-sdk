@@ -69,7 +69,5 @@
     <string name="trust_notification_title_security">Trust \u2022 ವ್ಯವಸ್ಥೆಯ ಭದ್ರತೆ</string>
     <string name="trust_notification_content_selinux">SELinux ಕಡ್ಡಾಯವಾಗಿಲ್ಲ, ನಿಮ್ಮ ಸುರಕ್ಷತೆ ದುರ್ಬಲಗೊಂಡಿತು</string>
     <string name="trust_notification_content_keys">ಈ ನಿರ್ಮಾಣವನ್ನು ಸಾರ್ವಜನಿಕ ಕೀಲಿಗಳೊಂದಿಗೆ ಸಹಿ ಮಾಡಲಾಗಿದೆ</string>
-    <string name="trust_notification_title_onboarding">Trust ಅನ್ವೇಷಿಸು</string>
-    <string name="trust_notification_content_onboarding">ನಿಮ್ಮ ಸಾಧನದ ಸುರಕ್ಷಿತೆ ಹೇಗೆ ಖಾತ್ರಿಮಾಡಿಕೊಳ್ಳುವುದು ತಿಳಿಯಿರಿ</string>
     <string name="trust_notification_action_manage">ಎಚ್ಚರಿಕೆಗಳನ್ನು ನಿರ್ವಹಿಸು</string>
 </resources>

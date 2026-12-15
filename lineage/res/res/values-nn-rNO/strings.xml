@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Systemtryggleik</string>
     <string name="trust_notification_content_selinux">SELinux er ikkje verksamt – tryggleiken er svekt</string>
     <string name="trust_notification_content_keys">Dette bygget vart signert med offentlege nøklar</string>
-    <string name="trust_notification_title_onboarding">Oppdag Trust</string>
-    <string name="trust_notification_content_onboarding">Sjå korleis du kan tryggja eininga di</string>
     <string name="trust_notification_action_manage">Handter varsel</string>
     <string name="charging_control_notification_channel">Ladestyring</string>
     <string name="charging_control_notification_title">Ladestyring</string>

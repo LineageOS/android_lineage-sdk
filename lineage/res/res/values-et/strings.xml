@@ -69,7 +69,5 @@
     <string name="trust_notification_title_security">Trust \u2022 Süsteemi turvalisus</string>
     <string name="trust_notification_content_selinux">SELinux ei ole jõustav, sinu turvalisus on nõrgendatud</string>
     <string name="trust_notification_content_keys">See järk allkirjastati avalike võtmetega</string>
-    <string name="trust_notification_title_onboarding">Avasta Trust</string>
-    <string name="trust_notification_content_onboarding">Õpi oma seadet turvalisena hoidma</string>
     <string name="trust_notification_action_manage">Halda teateid</string>
 </resources>

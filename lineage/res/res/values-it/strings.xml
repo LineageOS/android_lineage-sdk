@@ -75,8 +75,6 @@
     <string name="trust_notification_title_security">Trust \u2022 Sicurezza del sistema</string>
     <string name="trust_notification_content_selinux">SELinux non è attivo, la tua sicurezza è stata indebolita</string>
     <string name="trust_notification_content_keys">Questa build è stata firmata con chiavi pubbliche</string>
-    <string name="trust_notification_title_onboarding">Scopri Trust</string>
-    <string name="trust_notification_content_onboarding">Vedi come assicurare la sicurezza del tuo dispositivo</string>
     <string name="trust_notification_action_manage">Gestisci avvisi</string>
     <string name="charging_control_notification_channel">Controllo della carica</string>
     <string name="charging_control_notification_title">Controllo della carica</string>

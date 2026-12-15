@@ -69,7 +69,5 @@
     <string name="trust_notification_title_security">Trust \u2022 ความปลอดภัยระบบ</string>
     <string name="trust_notification_content_selinux">SELinux ไม่ได้ถูกบังคับใช้ ความปลอดภัยของคุณอ่อนแอลง</string>
     <string name="trust_notification_content_keys">บิลด์นี้ถูกเซ็นด้วยคีย์สาธารณะ</string>
-    <string name="trust_notification_title_onboarding">ค้นพบ Trust</string>
-    <string name="trust_notification_content_onboarding">ทำความรู้จักกับวิธีที่ทำให้คุณมั่นใจว่าอุปกรณ์ของคุณปลอดภัย</string>
     <string name="trust_notification_action_manage">จัดการการแจ้งเตือน</string>
 </resources>
