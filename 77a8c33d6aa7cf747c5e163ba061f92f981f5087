@@ -105,6 +105,24 @@
       "parentUuid": "11f9ae0b_c939f239",
       "revId": "77a8c33d6aa7cf747c5e163ba061f92f981f5087",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d29d014f_3ce3c724",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 14048
+      },
+      "writtenOn": "2026-12-17T03:02:57Z",
+      "side": 1,
+      "message": "I still don\u0027t think keycodes with obvious/standardized icons mapped to obvious intents (settings -\u003e settings [which opens tvsettings], etc) should have those defaults changed, especially mid-cycle. Though if we\u0027ve got conflicts between vendors (friday vs ohm remote, it seems), conflicts in expectations are gonna suck. But I\u0027ll still fight to keep consistency across Lineage as a product. That said, the situation has changed a bit now that we\u0027ve got effectively full button remapping on 24. We can find some middle ground on defaults, then once this is added to the mapping list, users can change whatever they want.",
+      "parentUuid": "684401cc_b8f93321",
+      "revId": "77a8c33d6aa7cf747c5e163ba061f92f981f5087",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ],
   "submitRequirementResults": []
