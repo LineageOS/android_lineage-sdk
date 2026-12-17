@@ -87,6 +87,24 @@
       "parentUuid": "6a9c9a6d_bbe48422",
       "revId": "77a8c33d6aa7cf747c5e163ba061f92f981f5087",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "684401cc_b8f93321",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 27741
+      },
+      "writtenOn": "2026-12-17T01:47:35Z",
+      "side": 1,
+      "message": "let\u0027s rez this. agreed w nolen\u0027s assessment. this is imo best ux.",
+      "parentUuid": "11f9ae0b_c939f239",
+      "revId": "77a8c33d6aa7cf747c5e163ba061f92f981f5087",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ],
   "submitRequirementResults": []
