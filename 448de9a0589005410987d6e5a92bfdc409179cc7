@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dca8f809_073a4b00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 21290
+      },
+      "writtenOn": "2026-12-21T22:54:37Z",
+      "side": 1,
+      "message": "This makes the notification appear properly on xiaomi sm8450 which uses bypass.\n\nNow it appears when connecting it, and disappears when disconnecting the cable.\n\nBefore it immediately appeared after enabling the setting, and if you swiped it away it would not re-appear after plugging it in.",
+      "revId": "448de9a0589005410987d6e5a92bfdc409179cc7",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    }
+  ]
+}
