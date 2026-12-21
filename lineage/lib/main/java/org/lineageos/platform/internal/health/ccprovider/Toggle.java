@@ -93,6 +93,11 @@ public class Toggle extends ChargingControlProvider {
     }
 
     @Override
+    public boolean isChargingPaused() {
+        return mIsLimitSet || mStage == chgCtrlStage.STAGE_WAITING;
+    }
+
+    @Override
     protected boolean onBatteryChanged(float currentPct, int targetPct) {
         mIsLimitSet = shouldStopCharging(currentPct, targetPct);
         Log.i(TAG, "Current battery level: " + currentPct + ", target: " + targetPct +
