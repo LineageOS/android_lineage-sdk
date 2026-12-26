@@ -37,7 +37,7 @@ public class LineageDatabaseHelper extends SQLiteOpenHelper{
     private static final boolean LOCAL_LOGV = false;
 
     private static final String DATABASE_NAME = "lineagesettings.db";
-    private static final int DATABASE_VERSION = 24;
+    private static final int DATABASE_VERSION = 25;
 
     public static class LineageTableNames {
         public static final String TABLE_SYSTEM = "system";
@@ -351,6 +351,19 @@ public class LineageDatabaseHelper extends SQLiteOpenHelper{
             // Set default value for Settings.Global.DISABLE_WINDOW_BLURS
             loadDisableWindowBlursSetting();
             upgradeVersion = 24;
+        }
+
+        if (upgradeVersion < 25) {
+            // Migrate Settings.Global.ASSISTED_GPS_ENABLED to LineageSettings.Global
+            if (mUserHandle == UserHandle.USER_SYSTEM) {
+                String assistedGpsEnabled = Settings.Global.getString(
+                        mContext.getContentResolver(), Settings.Global.ASSISTED_GPS_ENABLED);
+                if (assistedGpsEnabled != null) {
+                    writeSetting(db, LineageTableNames.TABLE_GLOBAL,
+                            LineageSettings.Global.ASSISTED_GPS_ENABLED, assistedGpsEnabled);
+                }
+            }
+            upgradeVersion = 25;
         }
 
         // *** Remember to update DATABASE_VERSION above!
