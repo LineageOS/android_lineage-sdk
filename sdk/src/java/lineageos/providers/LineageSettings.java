@@ -3427,6 +3427,12 @@ public final class LineageSettings {
 
         // region Global Settings
         /**
+         * Whether assisted GPS should be enabled or not.
+         * @hide
+         */
+        public static final String ASSISTED_GPS_ENABLED = "assisted_gps_enabled";
+
+        /**
          * Whether to wake the display when plugging or unplugging the charger
          *
          * @hide
