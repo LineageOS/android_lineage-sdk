@@ -5,6 +5,8 @@
 
 package org.lineageos.platform.internal.health;
 
+import static lineageos.content.Intent.ACTION_CHARGING_CONTROL_CANCEL_ONCE;
+
 import static org.lineageos.platform.internal.health.Util.msToString;
 
 import android.app.Notification;
@@ -26,8 +28,6 @@ public class ChargingControlNotification {
             "org.lineageos.lineageparts.CHARGING_CONTROL_SETTINGS";
 
     private static final int CHARGING_CONTROL_NOTIFICATION_ID = 1000;
-    private static final String ACTION_CHARGING_CONTROL_CANCEL_ONCE =
-            "lineageos.platform.intent.action.CHARGING_CONTROL_CANCEL_ONCE";
     private static final String CHARGING_CONTROL_CHANNEL_ID = "LineageHealthChargingControl";
 
     private final ChargingControlController mChargingControlController;

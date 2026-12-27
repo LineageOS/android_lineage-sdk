@@ -65,4 +65,10 @@ public class Intent {
      */
     public static final String ACTION_INITIALIZE_LIVEDISPLAY =
             "lineageos.intent.action.INITIALIZE_LIVEDISPLAY";
+
+    /**
+     * Broadcast action: ignore charging control until the charger is unplugged.
+     */
+    public static final String ACTION_CHARGING_CONTROL_CANCEL_ONCE =
+            "lineageos.platform.intent.action.CHARGING_CONTROL_CANCEL_ONCE";
 }
