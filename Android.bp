@@ -89,6 +89,7 @@ java_defaults {
 
     static_libs: [
         "vendor.lineage.accessories-V1-java",
+        "vendor.lineage.camera.motor-V1-java",
         "vendor.lineage.health-V2-java",
         "vendor.lineage.livedisplay-V1-java",
         "vendor.lineage.touch-V1-java",
