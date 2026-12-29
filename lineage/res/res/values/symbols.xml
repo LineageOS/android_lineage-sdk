@@ -79,6 +79,11 @@
     <java-symbol type="array" name="config_deviceKeyHandlerLibs" />
     <java-symbol type="array" name="config_deviceKeyHandlerClasses" />
 
+    <!-- Extra buttons -->
+    <java-symbol type="array" name="config_extraButtonScanCodes" />
+    <java-symbol type="array" name="config_extraButtonNames" />
+    <java-symbol type="array" name="config_extraButtonDefaultActions" />
+
     <!-- Device hardware keys -->
     <java-symbol type="integer" name="config_deviceHardwareKeys" />
     <java-symbol type="integer" name="config_deviceHardwareWakeKeys" />

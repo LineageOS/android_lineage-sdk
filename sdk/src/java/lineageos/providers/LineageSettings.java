@@ -1172,6 +1172,35 @@ public final class LineageSettings {
                 };
 
         /**
+         * Actions of the extra hardware buttons (see config_extraButtonScanCodes) that differ
+         * from their defaults, as comma separated scancode:press:action entries, where press is
+         * press or hold and action is one of none (do nothing), key:keycode (send that key
+         * instead) or app:target (open a package/activity component).
+         * Example: 87:press:key:231,87:hold:none,88:press:app:com.example/.MainActivity
+         */
+        public static final String EXTRA_BUTTON_ACTIONS = "extra_button_actions";
+
+        /** @hide */
+        public static final Validator EXTRA_BUTTON_ACTIONS_VALIDATOR =
+                new Validator() {
+                    private final Pattern mEntry = Pattern.compile(
+                            "\\d+:(press|hold):(none|key:\\d+|app:[\\w.]+/[\\w.$]+)");
+
+                    @Override
+                    public boolean validate(String value) {
+                        if (TextUtils.isEmpty(value)) {
+                            return true;
+                        }
+                        for (String entry : value.split(",")) {
+                            if (!mEntry.matcher(entry).matches()) {
+                                return false;
+                            }
+                        }
+                        return true;
+                    }
+                };
+
+        /**
          * Whether to wake the screen with the menu key, the value is boolean.
          * 0 = 0ff, 1 = on
          */
@@ -2176,6 +2205,7 @@ public final class LineageSettings {
             VALIDATORS.put(BACK_WAKE_SCREEN, BACK_WAKE_SCREEN_VALIDATOR);
             VALIDATORS.put(VOLUME_UP_AND_DOWN_MUTE, VOLUME_UP_AND_DOWN_MUTE_VALIDATOR);
             VALIDATORS.put(ATV_SHORTCUT_KEY_ACTIONS, ATV_SHORTCUT_KEY_ACTIONS_VALIDATOR);
+            VALIDATORS.put(EXTRA_BUTTON_ACTIONS, EXTRA_BUTTON_ACTIONS_VALIDATOR);
             VALIDATORS.put(MENU_WAKE_SCREEN, MENU_WAKE_SCREENN_VALIDATOR);
             VALIDATORS.put(VOLUME_ANSWER_CALL, VOLUME_ANSWER_CALL_VALIDATOR);
             VALIDATORS.put(VOLUME_WAKE_SCREEN, VOLUME_WAKE_SCREEN_VALIDATOR);
