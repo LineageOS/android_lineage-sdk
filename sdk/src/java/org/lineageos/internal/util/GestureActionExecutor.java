@@ -26,6 +26,7 @@ import android.os.UserHandle;
 import android.os.VibrationEffect;
 import android.os.Vibrator;
 import android.provider.Settings;
+import android.util.ArraySet;
 import android.util.Log;
 import android.view.KeyEvent;
 
@@ -65,9 +66,9 @@ public class GestureActionExecutor {
     private final WakeLock mGestureWakeLock;
     private final CameraManager mCameraManager;
     private final Vibrator mVibrator;
+    private final ArraySet<String> mEnabledTorches = new ArraySet<>();
 
     private String mRearCameraId;
-    private boolean mTorchEnabled;
     private boolean mHaptic;
 
     public GestureActionExecutor(Context context, Handler handler) {
@@ -84,14 +85,12 @@ public class GestureActionExecutor {
     private class TorchModeCallback extends CameraManager.TorchCallback {
         @Override
         public void onTorchModeChanged(String cameraId, boolean enabled) {
-            if (!cameraId.equals(mRearCameraId)) return;
-            mTorchEnabled = enabled;
+            updateTorchState(cameraId, enabled);
         }
 
         @Override
         public void onTorchModeUnavailable(String cameraId) {
-            if (!cameraId.equals(mRearCameraId)) return;
-            mTorchEnabled = false;
+            updateTorchState(cameraId, false);
         }
     }
 
@@ -182,14 +181,23 @@ public class GestureActionExecutor {
                 GESTURE_WAKEUP_REASON);
     }
 
+    private void updateTorchState(String cameraId, boolean enabled) {
+        if (enabled) {
+            mEnabledTorches.add(cameraId);
+        } else {
+            mEnabledTorches.remove(cameraId);
+        }
+    }
+
     private void toggleFlashlight() {
         String rearCameraId = getRearCameraId();
         if (rearCameraId != null) {
             mGestureWakeLock.acquire(GESTURE_WAKELOCK_DURATION);
             try {
-                mCameraManager.setTorchMode(rearCameraId, !mTorchEnabled);
-                mTorchEnabled = !mTorchEnabled;
-            } catch (CameraAccessException e) {
+                final boolean enable = !mEnabledTorches.contains(rearCameraId);
+                mCameraManager.setTorchMode(rearCameraId, enable);
+                updateTorchState(rearCameraId, enable);
+            } catch (CameraAccessException | IllegalArgumentException e) {
                 // Ignore
             }
             doHapticFeedback();
@@ -276,17 +284,29 @@ public class GestureActionExecutor {
 
     private String getRearCameraId() {
         if (mRearCameraId == null) {
+            String rearCameraId = null;
             try {
                 for (final String cameraId : mCameraManager.getCameraIdList()) {
                     final CameraCharacteristics characteristics =
                             mCameraManager.getCameraCharacteristics(cameraId);
-                    final int orientation = characteristics.get(CameraCharacteristics.LENS_FACING);
-                    if (orientation == CameraCharacteristics.LENS_FACING_BACK) {
-                        mRearCameraId = cameraId;
+                    final Boolean hasFlash =
+                            characteristics.get(CameraCharacteristics.FLASH_INFO_AVAILABLE);
+                    final Integer facing = characteristics.get(CameraCharacteristics.LENS_FACING);
+                    if (!Boolean.TRUE.equals(hasFlash) || facing == null
+                            || facing != CameraCharacteristics.LENS_FACING_BACK) {
+                        continue;
+                    }
+                    // Prefer logical cameras like SystemUI, the torch state is tracked per camera
+                    if (!characteristics.getPhysicalCameraIds().isEmpty()) {
+                        rearCameraId = cameraId;
                         break;
                     }
+                    if (rearCameraId == null) {
+                        rearCameraId = cameraId;
+                    }
                 }
-            } catch (CameraAccessException e) {
+                mRearCameraId = rearCameraId;
+            } catch (CameraAccessException | IllegalArgumentException e) {
                 // Ignore
             }
         }
