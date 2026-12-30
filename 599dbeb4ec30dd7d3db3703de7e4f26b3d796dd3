@@ -61,6 +61,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "94c085a6_aabf93df",
+        "filename": "sdk/src/java/org/lineageos/internal/util/GestureActionExecutor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 19979
+      },
+      "writtenOn": "2026-12-30T15:37:42Z",
+      "side": 1,
+      "message": "Thats fine, it was more of a suggestion than an ask",
+      "parentUuid": "f714a5ed_09166593",
+      "revId": "599dbeb4ec30dd7d3db3703de7e4f26b3d796dd3",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8957be3f_74fa12cc",
         "filename": "sdk/src/java/org/lineageos/internal/util/GestureActionExecutor.java",
         "patchSetId": 1
