@@ -109,6 +109,7 @@
         <item>org.lineageos.platform.internal.health.HealthInterfaceService</item>
         <item>org.lineageos.platform.internal.SensitivePhoneNumbersService</item>
         <item>org.lineageos.platform.internal.accessories.AccessoriesInterfaceService</item>
+        <item>org.lineageos.platform.internal.gestures.SensorGestureService</item>
     </string-array>
 
     <!-- The LineageSystemServer class that is invoked from Android's SystemServer -->
@@ -409,4 +410,19 @@
 
     <!-- Advanced rotation settings -->
     <bool name="config_enableAdvancedRotationSettings">true</bool>
+
+    <!-- Sensor gestures. Each gesture has the string type of the sensor that detects it, empty if it
+         is not supported, and the first value of the matching sensor events, -1 if all of them match.
+         Gestures can share a sensor if the values differ. It must be a wake-up sensor and must not
+         be one-shot.
+         While the screen is off, gestures are ignored if the proximity sensor is covered. This uses
+         the proximity_sensor_type and proximity_sensor_threshold of SystemUI, or the default sensor.
+         Without a wake-up proximity sensor, gestures are never ignored. -->
+    <!-- Double tap on the back of the device -->
+    <string name="config_backDoubleTapSensorType" translatable="false"></string>
+    <integer name="config_backDoubleTapSensorValue">-1</integer>
+
+    <!-- Triple tap on the back of the device -->
+    <string name="config_backTripleTapSensorType" translatable="false"></string>
+    <integer name="config_backTripleTapSensorValue">-1</integer>
 </resources>
