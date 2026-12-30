@@ -199,6 +199,11 @@ public class ColorTemperatureController extends LiveDisplayFeature {
      */
     private synchronized void animateColorBalance(int balance) {
 
+        if (mAnimator != null) {
+            mAnimator.cancel();
+            mAnimator.removeAllUpdateListeners();
+        }
+
         // always start with the current values in the hardware
         int current = mHardware.getColorBalance();
 
@@ -212,11 +217,6 @@ public class ColorTemperatureController extends LiveDisplayFeature {
         if (DEBUG) {
             Slog.d(TAG, "animateDisplayColor current=" + current +
                     " target=" + balance + " duration=" + duration);
-        }
-
-        if (mAnimator != null) {
-            mAnimator.cancel();
-            mAnimator.removeAllUpdateListeners();
         }
 
         mAnimator = ValueAnimator.ofInt(current, balance);
