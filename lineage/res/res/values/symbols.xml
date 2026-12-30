@@ -207,4 +207,10 @@
 
     <!-- Advanced rotation settings -->
     <java-symbol type="bool" name="config_enableAdvancedRotationSettings" />
+
+    <!-- Back tap -->
+    <java-symbol type="string" name="config_backDoubleTapSensorType" />
+    <java-symbol type="integer" name="config_backDoubleTapSensorValue" />
+    <java-symbol type="string" name="config_backTripleTapSensorType" />
+    <java-symbol type="integer" name="config_backTripleTapSensorValue" />
 </resources>

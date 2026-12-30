@@ -2059,6 +2059,26 @@ public final class LineageSettings {
                 sBooleanValidator;
 
         /**
+         * Action to perform when the back of the device is tapped twice. (Default is 0)
+         * (See {@link org.lineageos.internal.util.GestureActionExecutor} for valid values)
+         */
+        public static final String BACK_TAP_DOUBLE_ACTION = "back_tap_double_action";
+
+        /** @hide */
+        public static final Validator BACK_TAP_DOUBLE_ACTION_VALIDATOR =
+                new InclusiveIntegerRangeValidator(0, 14);
+
+        /**
+         * Action to perform when the back of the device is tapped three times. (Default is 0)
+         * (See {@link org.lineageos.internal.util.GestureActionExecutor} for valid values)
+         */
+        public static final String BACK_TAP_TRIPLE_ACTION = "back_tap_triple_action";
+
+        /** @hide */
+        public static final Validator BACK_TAP_TRIPLE_ACTION_VALIDATOR =
+                new InclusiveIntegerRangeValidator(0, 14);
+
+        /**
          * The current custom picture adjustment values as a delimited string
          */
         public static final String DISPLAY_PICTURE_ADJUSTMENT =
@@ -2287,6 +2307,8 @@ public final class LineageSettings {
             VALIDATORS.put(ZEN_PRIORITY_VIBRATION_MODE, ZEN_PRIORITY_VIBRATION_VALIDATOR);
             VALIDATORS.put(TOUCHSCREEN_GESTURE_HAPTIC_FEEDBACK,
                     TOUCHSCREEN_GESTURE_HAPTIC_FEEDBACK_VALIDATOR);
+            VALIDATORS.put(BACK_TAP_DOUBLE_ACTION, BACK_TAP_DOUBLE_ACTION_VALIDATOR);
+            VALIDATORS.put(BACK_TAP_TRIPLE_ACTION, BACK_TAP_TRIPLE_ACTION_VALIDATOR);
             VALIDATORS.put(DISPLAY_PICTURE_ADJUSTMENT,
                     DISPLAY_PICTURE_ADJUSTMENT_VALIDATOR);
             VALIDATORS.put(LONG_SCREEN_APPS,

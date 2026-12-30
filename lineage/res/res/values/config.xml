@@ -109,6 +109,7 @@
         <item>org.lineageos.platform.internal.health.HealthInterfaceService</item>
         <item>org.lineageos.platform.internal.SensitivePhoneNumbersService</item>
         <item>org.lineageos.platform.internal.accessories.AccessoriesInterfaceService</item>
+        <item>org.lineageos.platform.internal.gestures.BackTapService</item>
     </string-array>
 
     <!-- The LineageSystemServer class that is invoked from Android's SystemServer -->
@@ -409,4 +410,17 @@
 
     <!-- Advanced rotation settings -->
     <bool name="config_enableAdvancedRotationSettings">true</bool>
+
+    <!-- String type of the sensor that detects double taps on the back of the device. Empty if double
+         tap is not supported. It must be a wake-up sensor and must not be one-shot.
+         While the screen is off, taps are ignored if the proximity sensor is covered. This uses the
+         proximity_sensor_type and proximity_sensor_threshold of SystemUI, or the default sensor.
+         Without a wake-up proximity sensor, taps are never ignored. -->
+    <string name="config_backDoubleTapSensorType" translatable="false"></string>
+    <!-- First value of the sensor events that are double taps, -1 if all of them are -->
+    <integer name="config_backDoubleTapSensorValue">-1</integer>
+
+    <!-- Same as above for triple taps. This can be the same sensor if the values differ. -->
+    <string name="config_backTripleTapSensorType" translatable="false"></string>
+    <integer name="config_backTripleTapSensorValue">-1</integer>
 </resources>

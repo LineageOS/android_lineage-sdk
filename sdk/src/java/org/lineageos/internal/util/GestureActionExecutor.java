@@ -6,8 +6,11 @@
 
 package org.lineageos.internal.util;
 
+import static android.view.WindowManager.ScreenshotSource.SCREENSHOT_VENDOR_GESTURE;
+
 import android.Manifest;
 import android.app.ActivityManager;
+import android.app.SearchManager;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -19,6 +22,7 @@ import android.hardware.camera2.CameraManager;
 import android.media.AudioManager;
 import android.media.session.MediaSessionLegacyHelper;
 import android.net.Uri;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.PowerManager;
 import android.os.PowerManager.WakeLock;
@@ -30,6 +34,8 @@ import android.provider.Settings;
 import android.util.ArraySet;
 import android.util.Log;
 import android.view.KeyEvent;
+
+import com.android.internal.util.ScreenshotHelper;
 
 import java.util.List;
 
@@ -56,17 +62,21 @@ public class GestureActionExecutor {
     public static final int ACTION_VOLUME_DOWN = 10;
     public static final int ACTION_VOLUME_UP = 11;
     public static final int ACTION_AMBIENT_DISPLAY = 12;
+    public static final int ACTION_SCREENSHOT = 13;
+    public static final int ACTION_ASSISTANT = 14;
 
     private static final String GESTURE_WAKEUP_REASON = "lineageparts-gesture-wakeup";
     private static final String PULSE_ACTION = "com.android.systemui.doze.pulse";
     private static final int GESTURE_WAKELOCK_DURATION = 3000;
 
     private final Context mContext;
+    private final Handler mHandler;
     private final AudioManager mAudioManager;
     private final PowerManager mPowerManager;
     private final WakeLock mGestureWakeLock;
     private final CameraManager mCameraManager;
     private final Vibrator mVibrator;
+    private final ScreenshotHelper mScreenshotHelper;
     private final ArraySet<String> mEnabledTorches = new ArraySet<>();
 
     private String mRearCameraId;
@@ -74,6 +84,7 @@ public class GestureActionExecutor {
 
     public GestureActionExecutor(Context context, Handler handler) {
         mContext = context;
+        mHandler = handler;
         mAudioManager = context.getSystemService(AudioManager.class);
         mPowerManager = context.getSystemService(PowerManager.class);
         mGestureWakeLock = mPowerManager.newWakeLock(
@@ -81,6 +92,7 @@ public class GestureActionExecutor {
         mCameraManager = context.getSystemService(CameraManager.class);
         mCameraManager.registerTorchCallback(new TorchModeCallback(), handler);
         mVibrator = context.getSystemService(Vibrator.class);
+        mScreenshotHelper = new ScreenshotHelper(context);
     }
 
     private class TorchModeCallback extends CameraManager.TorchCallback {
@@ -133,6 +145,12 @@ public class GestureActionExecutor {
                 break;
             case ACTION_AMBIENT_DISPLAY:
                 launchDozePulse();
+                break;
+            case ACTION_SCREENSHOT:
+                takeScreenshot();
+                break;
+            case ACTION_ASSISTANT:
+                launchAssistant();
                 break;
         }
     }
@@ -241,6 +259,23 @@ public class GestureActionExecutor {
             mContext.sendBroadcastAsUser(intent, UserHandle.CURRENT);
             doHapticFeedback();
         }
+    }
+
+    private void takeScreenshot() {
+        mScreenshotHelper.takeScreenshot(SCREENSHOT_VENDOR_GESTURE, mHandler, null);
+        doHapticFeedback();
+    }
+
+    private void launchAssistant() {
+        final SearchManager searchManager = mContext.getSystemService(SearchManager.class);
+        if (searchManager == null) {
+            return;
+        }
+        performWakeUp();
+        final Bundle args = new Bundle();
+        args.putLong(Intent.EXTRA_TIME, SystemClock.uptimeMillis());
+        searchManager.launchAssist(args);
+        doHapticFeedback();
     }
 
     private void dispatchMediaKeyWithWakeLockToMediaSession(final int keycode) {
