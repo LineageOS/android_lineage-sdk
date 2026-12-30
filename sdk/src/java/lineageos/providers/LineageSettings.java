@@ -2121,6 +2121,15 @@ public final class LineageSettings {
                 sBooleanValidator;
 
         /**
+         * Whether to take a screenshot by swiping down with three fingers.
+         */
+        public static final String THREE_FINGER_SCREENSHOT = "three_finger_screenshot";
+
+        /** @hide */
+        public static final Validator THREE_FINGER_SCREENSHOT_VALIDATOR =
+                sBooleanValidator;
+
+        /**
          * I can haz more bukkits
          * @hide
          */
@@ -2297,6 +2306,8 @@ public final class LineageSettings {
                     CLICK_PARTIAL_SCREENSHOT_VALIDATOR);
             VALIDATORS.put(ENABLE_TASKBAR,
                     ENABLE_TASKBAR_VALIDATOR);
+            VALIDATORS.put(THREE_FINGER_SCREENSHOT,
+                    THREE_FINGER_SCREENSHOT_VALIDATOR);
             VALIDATORS.put(__MAGICAL_TEST_PASSING_ENABLER,
                     __MAGICAL_TEST_PASSING_ENABLER_VALIDATOR);
         };

@@ -109,6 +109,7 @@
         <item>org.lineageos.platform.internal.health.HealthInterfaceService</item>
         <item>org.lineageos.platform.internal.SensitivePhoneNumbersService</item>
         <item>org.lineageos.platform.internal.accessories.AccessoriesInterfaceService</item>
+        <item>org.lineageos.platform.internal.gestures.ThreeFingerScreenshotService</item>
     </string-array>
 
     <!-- The LineageSystemServer class that is invoked from Android's SystemServer -->
