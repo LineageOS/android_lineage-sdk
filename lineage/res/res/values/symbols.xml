@@ -213,4 +213,9 @@
     <java-symbol type="array" name="config_sensorGestureTypes" />
     <java-symbol type="array" name="config_sensorGestureValues" />
     <java-symbol type="array" name="config_sensorGesturesIgnoredWhileTouching" />
+
+    <!-- Custom keys -->
+    <java-symbol type="array" name="config_customKeyNames" />
+    <java-symbol type="array" name="config_customKeyScanCodes" />
+    <java-symbol type="array" name="config_customKeyDefaultActions" />
 </resources>
