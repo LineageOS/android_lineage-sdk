@@ -36,6 +36,9 @@ public final class InputAction {
     public static final String PAGE_UP = "page_up";
     public static final String PAGE_DOWN = "page_down";
 
+    /** Only valid for holding a custom key, which then acts like pressing it. */
+    public static final String SAME_AS_PRESS = "same_as_press";
+
     private static final String APP_PREFIX = "app:";
 
     private InputAction() {
