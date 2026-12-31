@@ -7,6 +7,7 @@
 package org.lineageos.internal.input;
 
 import android.Manifest;
+import android.app.ActivityManager;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -220,8 +221,8 @@ public class InputActionExecutor {
     }
 
     private void launchDozePulse() {
-        final boolean dozeEnabled = Settings.Secure.getInt(mContext.getContentResolver(),
-                Settings.Secure.DOZE_ENABLED, 1) != 0;
+        final boolean dozeEnabled = Settings.Secure.getIntForUser(mContext.getContentResolver(),
+                Settings.Secure.DOZE_ENABLED, 1, UserHandle.USER_CURRENT) != 0;
         if (dozeEnabled) {
             mWakeLock.acquire(WAKELOCK_TIMEOUT_MS);
             final Intent intent = new Intent(PULSE_ACTION);
@@ -302,7 +303,8 @@ public class InputActionExecutor {
     }
 
     private Intent getLaunchableIntent(Intent intent) {
-        PackageManager pm = mContext.getPackageManager();
+        PackageManager pm = mContext.createContextAsUser(
+                UserHandle.of(ActivityManager.getCurrentUser()), 0 /*flags*/).getPackageManager();
         List<ResolveInfo> resInfo = pm.queryIntentActivities(intent,
                 PackageManager.ResolveInfoFlags.of(0));
         if (resInfo.isEmpty()) {
