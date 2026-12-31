@@ -207,4 +207,10 @@
 
     <!-- Advanced rotation settings -->
     <java-symbol type="bool" name="config_enableAdvancedRotationSettings" />
+
+    <!-- Sensor gestures -->
+    <java-symbol type="array" name="config_sensorGestureNames" />
+    <java-symbol type="array" name="config_sensorGestureTypes" />
+    <java-symbol type="array" name="config_sensorGestureValues" />
+    <java-symbol type="array" name="config_sensorGesturesIgnoredWhileTouching" />
 </resources>
