@@ -134,6 +134,24 @@
       "message": "Same idea as my previous comment but for volumeUp/volumeDown",
       "revId": "599dbeb4ec30dd7d3db3703de7e4f26b3d796dd3",
       "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2067f1e_928671c8",
+        "filename": "sdk/src/java/org/lineageos/internal/util/GestureActionExecutor.java",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 21290
+      },
+      "writtenOn": "2026-12-31T15:05:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8957be3f_74fa12cc",
+      "revId": "599dbeb4ec30dd7d3db3703de7e4f26b3d796dd3",
+      "serverId": "1ec6b3db-b2c1-4fa4-84a2-4c7efe89ba71"
     }
   ]
 }
