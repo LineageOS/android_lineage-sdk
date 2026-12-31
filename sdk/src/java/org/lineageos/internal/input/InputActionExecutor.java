@@ -1,0 +1,276 @@
+/*
+ * SPDX-FileCopyrightText: The LineageOS Project
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+package org.lineageos.internal.input;
+
+import android.Manifest;
+import android.content.ActivityNotFoundException;
+import android.content.Context;
+import android.content.Intent;
+import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
+import android.hardware.camera2.CameraAccessException;
+import android.hardware.camera2.CameraCharacteristics;
+import android.hardware.camera2.CameraManager;
+import android.media.AudioManager;
+import android.media.session.MediaSessionLegacyHelper;
+import android.net.Uri;
+import android.os.Handler;
+import android.os.PowerManager;
+import android.os.PowerManager.WakeLock;
+import android.os.SystemClock;
+import android.os.UserHandle;
+import android.os.VibrationEffect;
+import android.os.Vibrator;
+import android.provider.Settings;
+import android.util.Log;
+import android.view.KeyEvent;
+
+import java.util.List;
+
+/**
+ * Runs the user-selectable actions of keys and gestures.
+ *
+ * All calls must be made on the thread of the handler passed to the constructor.
+ */
+public class InputActionExecutor {
+
+    private static final String TAG = InputActionExecutor.class.getSimpleName();
+
+    private static final String GESTURE_WAKEUP_REASON = "lineageparts-gesture-wakeup";
+    private static final String PULSE_ACTION = "com.android.systemui.doze.pulse";
+    private static final int WAKELOCK_TIMEOUT_MS = 3000;
+
+    private final Context mContext;
+    private final AudioManager mAudioManager;
+    private final PowerManager mPowerManager;
+    private final WakeLock mWakeLock;
+    private final CameraManager mCameraManager;
+    private final Vibrator mVibrator;
+
+    private String mRearCameraId;
+    private boolean mTorchEnabled;
+    private boolean mHaptic;
+
+    public InputActionExecutor(Context context, Handler handler) {
+        mContext = context;
+        mAudioManager = context.getSystemService(AudioManager.class);
+        mPowerManager = context.getSystemService(PowerManager.class);
+        mWakeLock = mPowerManager.newWakeLock(
+                PowerManager.PARTIAL_WAKE_LOCK, "Lineage:InputActionWakeLock");
+        mCameraManager = context.getSystemService(CameraManager.class);
+        mCameraManager.registerTorchCallback(new TorchModeCallback(), handler);
+        mVibrator = context.getSystemService(Vibrator.class);
+    }
+
+    private class TorchModeCallback extends CameraManager.TorchCallback {
+        @Override
+        public void onTorchModeChanged(String cameraId, boolean enabled) {
+            if (!cameraId.equals(mRearCameraId)) return;
+            mTorchEnabled = enabled;
+        }
+
+        @Override
+        public void onTorchModeUnavailable(String cameraId) {
+            if (!cameraId.equals(mRearCameraId)) return;
+            mTorchEnabled = false;
+        }
+    }
+
+    /**
+     * @param action see {@link InputAction}
+     */
+    public void execute(String action, boolean haptic) {
+        mHaptic = haptic;
+        switch (action) {
+            case InputAction.CAMERA:
+                launchCamera();
+                break;
+            case InputAction.TORCH:
+                toggleFlashlight();
+                break;
+            case InputAction.BROWSER:
+                launchBrowser();
+                break;
+            case InputAction.DIALER:
+                launchDialer();
+                break;
+            case InputAction.EMAIL:
+                launchEmail();
+                break;
+            case InputAction.MESSAGES:
+                launchMessages();
+                break;
+            case InputAction.PLAY_PAUSE:
+                sendMediaKey(KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE);
+                break;
+            case InputAction.PREVIOUS_TRACK:
+                sendMediaKey(KeyEvent.KEYCODE_MEDIA_PREVIOUS);
+                break;
+            case InputAction.NEXT_TRACK:
+                sendMediaKey(KeyEvent.KEYCODE_MEDIA_NEXT);
+                break;
+            case InputAction.VOLUME_DOWN:
+                adjustMediaVolume(AudioManager.ADJUST_LOWER);
+                break;
+            case InputAction.VOLUME_UP:
+                adjustMediaVolume(AudioManager.ADJUST_RAISE);
+                break;
+            case InputAction.AMBIENT_DISPLAY:
+                launchDozePulse();
+                break;
+        }
+    }
+
+    private void launchCamera() {
+        mWakeLock.acquire(WAKELOCK_TIMEOUT_MS);
+        final Intent intent = new Intent(lineageos.content.Intent.ACTION_SCREEN_CAMERA_GESTURE);
+        mContext.sendBroadcastAsUser(intent, UserHandle.CURRENT,
+                Manifest.permission.STATUS_BAR_SERVICE);
+        doHapticFeedback();
+    }
+
+    private void launchBrowser() {
+        performWakeUp();
+        final Intent intent = getLaunchableIntent(
+                new Intent(Intent.ACTION_VIEW, Uri.parse("http:")));
+        startActivitySafely(intent);
+        doHapticFeedback();
+    }
+
+    private void launchDialer() {
+        performWakeUp();
+        final Intent intent = new Intent(Intent.ACTION_DIAL, null);
+        startActivitySafely(intent);
+        doHapticFeedback();
+    }
+
+    private void launchEmail() {
+        performWakeUp();
+        final Intent intent = getLaunchableIntent(
+                new Intent(Intent.ACTION_VIEW, Uri.parse("mailto:")));
+        startActivitySafely(intent);
+        doHapticFeedback();
+    }
+
+    private void launchMessages() {
+        performWakeUp();
+        final Intent intent = getLaunchableIntent(
+                new Intent(Intent.ACTION_VIEW, Uri.parse("sms:")));
+        startActivitySafely(intent);
+        doHapticFeedback();
+    }
+
+    private void performWakeUp() {
+        mWakeLock.acquire(WAKELOCK_TIMEOUT_MS);
+        mPowerManager.wakeUp(SystemClock.uptimeMillis(), PowerManager.WAKE_REASON_GESTURE,
+                GESTURE_WAKEUP_REASON);
+    }
+
+    private void toggleFlashlight() {
+        String rearCameraId = getRearCameraId();
+        if (rearCameraId != null) {
+            mWakeLock.acquire(WAKELOCK_TIMEOUT_MS);
+            try {
+                mCameraManager.setTorchMode(rearCameraId, !mTorchEnabled);
+                mTorchEnabled = !mTorchEnabled;
+            } catch (CameraAccessException e) {
+                // Ignore
+            }
+            doHapticFeedback();
+        }
+    }
+
+    private void sendMediaKey(int keyCode) {
+        dispatchMediaKeyWithWakeLockToMediaSession(keyCode);
+        doHapticFeedback();
+    }
+
+    private void adjustMediaVolume(int direction) {
+        mWakeLock.acquire(WAKELOCK_TIMEOUT_MS);
+        mAudioManager.adjustStreamVolume(AudioManager.STREAM_MUSIC, direction, 0);
+        doHapticFeedback();
+    }
+
+    private void launchDozePulse() {
+        final boolean dozeEnabled = Settings.Secure.getInt(mContext.getContentResolver(),
+                Settings.Secure.DOZE_ENABLED, 1) != 0;
+        if (dozeEnabled) {
+            mWakeLock.acquire(WAKELOCK_TIMEOUT_MS);
+            final Intent intent = new Intent(PULSE_ACTION);
+            mContext.sendBroadcastAsUser(intent, UserHandle.CURRENT);
+            doHapticFeedback();
+        }
+    }
+
+    private void dispatchMediaKeyWithWakeLockToMediaSession(final int keycode) {
+        final MediaSessionLegacyHelper helper = MediaSessionLegacyHelper.getHelper(mContext);
+        if (helper == null) {
+            Log.w(TAG, "Unable to send media key event");
+            return;
+        }
+        KeyEvent event = new KeyEvent(SystemClock.uptimeMillis(),
+                SystemClock.uptimeMillis(), KeyEvent.ACTION_DOWN, keycode, 0);
+        helper.sendMediaButtonEvent(event, true);
+        event = KeyEvent.changeAction(event, KeyEvent.ACTION_UP);
+        helper.sendMediaButtonEvent(event, true);
+    }
+
+    private void startActivitySafely(final Intent intent) {
+        if (intent == null) {
+            Log.w(TAG, "No intent passed to startActivitySafely");
+            return;
+        }
+        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK
+                | Intent.FLAG_ACTIVITY_SINGLE_TOP
+                | Intent.FLAG_ACTIVITY_CLEAR_TOP);
+        try {
+            final UserHandle user = new UserHandle(UserHandle.USER_CURRENT);
+            mContext.startActivityAsUser(intent, null, user);
+        } catch (ActivityNotFoundException e) {
+            // Ignore
+        }
+    }
+
+    private void doHapticFeedback() {
+        if (!mHaptic || mVibrator == null || !mVibrator.hasVibrator()) {
+            return;
+        }
+
+        if (mAudioManager.getRingerMode() != AudioManager.RINGER_MODE_SILENT) {
+            mVibrator.vibrate(VibrationEffect.createOneShot(50,
+                    VibrationEffect.DEFAULT_AMPLITUDE));
+        }
+    }
+
+    private String getRearCameraId() {
+        if (mRearCameraId == null) {
+            try {
+                for (final String cameraId : mCameraManager.getCameraIdList()) {
+                    final CameraCharacteristics characteristics =
+                            mCameraManager.getCameraCharacteristics(cameraId);
+                    final int orientation = characteristics.get(CameraCharacteristics.LENS_FACING);
+                    if (orientation == CameraCharacteristics.LENS_FACING_BACK) {
+                        mRearCameraId = cameraId;
+                        break;
+                    }
+                }
+            } catch (CameraAccessException e) {
+                // Ignore
+            }
+        }
+        return mRearCameraId;
+    }
+
+    private Intent getLaunchableIntent(Intent intent) {
+        PackageManager pm = mContext.getPackageManager();
+        List<ResolveInfo> resInfo = pm.queryIntentActivities(intent,
+                PackageManager.ResolveInfoFlags.of(0));
+        if (resInfo.isEmpty()) {
+            return null;
+        }
+        return pm.getLaunchIntentForPackage(resInfo.get(0).activityInfo.packageName);
+    }
+}
