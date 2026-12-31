@@ -5,8 +5,12 @@
 
 package org.lineageos.internal.input;
 
+import static android.view.WindowManager.ScreenshotSource.SCREENSHOT_VENDOR_GESTURE;
+
 import android.Manifest;
 import android.app.ActivityManager;
+import android.app.KeyguardManager;
+import android.app.SearchManager;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
@@ -15,9 +19,11 @@ import android.content.pm.ResolveInfo;
 import android.hardware.camera2.CameraAccessException;
 import android.hardware.camera2.CameraCharacteristics;
 import android.hardware.camera2.CameraManager;
+import android.hardware.input.InputManager;
 import android.media.AudioManager;
 import android.media.session.MediaSessionLegacyHelper;
 import android.net.Uri;
+import android.os.Bundle;
 import android.os.Handler;
 import android.os.PowerManager;
 import android.os.PowerManager.WakeLock;
@@ -28,7 +34,11 @@ import android.os.Vibrator;
 import android.provider.Settings;
 import android.util.ArraySet;
 import android.util.Log;
+import android.view.InputDevice;
+import android.view.KeyCharacterMap;
 import android.view.KeyEvent;
+
+import com.android.internal.util.ScreenshotHelper;
 
 import java.util.List;
 
@@ -46,11 +56,15 @@ public class InputActionExecutor {
     private static final int WAKELOCK_TIMEOUT_MS = 3000;
 
     private final Context mContext;
+    private final Handler mHandler;
     private final AudioManager mAudioManager;
+    private final InputManager mInputManager;
+    private final KeyguardManager mKeyguardManager;
     private final PowerManager mPowerManager;
     private final WakeLock mWakeLock;
     private final CameraManager mCameraManager;
     private final Vibrator mVibrator;
+    private final ScreenshotHelper mScreenshotHelper;
     private final ArraySet<String> mEnabledTorches = new ArraySet<>();
 
     private String mRearCameraId;
@@ -58,13 +72,17 @@ public class InputActionExecutor {
 
     public InputActionExecutor(Context context, Handler handler) {
         mContext = context;
+        mHandler = handler;
         mAudioManager = context.getSystemService(AudioManager.class);
+        mInputManager = context.getSystemService(InputManager.class);
+        mKeyguardManager = context.getSystemService(KeyguardManager.class);
         mPowerManager = context.getSystemService(PowerManager.class);
         mWakeLock = mPowerManager.newWakeLock(
                 PowerManager.PARTIAL_WAKE_LOCK, "Lineage:InputActionWakeLock");
         mCameraManager = context.getSystemService(CameraManager.class);
         mCameraManager.registerTorchCallback(new TorchModeCallback(), handler);
         mVibrator = context.getSystemService(Vibrator.class);
+        mScreenshotHelper = new ScreenshotHelper(context);
     }
 
     private class TorchModeCallback extends CameraManager.TorchCallback {
@@ -83,7 +101,27 @@ public class InputActionExecutor {
      * @param action see {@link InputAction}
      */
     public void execute(String action, boolean haptic) {
+        if (!isAllowed(action)) {
+            return;
+        }
         mHaptic = haptic;
+        try {
+            execute(action);
+        } catch (RuntimeException e) {
+            // Do not take system_server down
+            Log.e(TAG, "Failed to run " + action, e);
+        }
+    }
+
+    /**
+     * @return whether the action may run in the current state of the device
+     */
+    public boolean isAllowed(String action) {
+        return InputAction.isAllowed(action, mPowerManager.isInteractive(),
+                mKeyguardManager.isKeyguardLocked());
+    }
+
+    private void execute(String action) {
         switch (action) {
             case InputAction.CAMERA:
                 launchCamera();
@@ -121,7 +159,39 @@ public class InputActionExecutor {
             case InputAction.AMBIENT_DISPLAY:
                 launchDozePulse();
                 break;
+            case InputAction.SCREENSHOT:
+                takeScreenshot();
+                break;
+            case InputAction.ASSISTANT:
+                launchAssistant();
+                break;
+            default:
+                executeKeyOrApp(action);
+                break;
         }
+    }
+
+    private void executeKeyOrApp(String action) {
+        final String packageName = InputAction.getPackageName(action);
+        if (packageName != null) {
+            launchApp(packageName);
+            return;
+        }
+        final int keyCode = InputAction.getKeyCode(action);
+        if (keyCode != KeyEvent.KEYCODE_UNKNOWN) {
+            sendKey(keyCode);
+        }
+    }
+
+    private void sendKey(int keyCode) {
+        final long now = SystemClock.uptimeMillis();
+        final KeyEvent down = new KeyEvent(now, now, KeyEvent.ACTION_DOWN, keyCode, 0 /*repeat*/,
+                0 /*metaState*/, KeyCharacterMap.VIRTUAL_KEYBOARD, 0 /*scancode*/,
+                KeyEvent.FLAG_FROM_SYSTEM, InputDevice.SOURCE_KEYBOARD);
+        mInputManager.injectInputEvent(down, InputManager.INJECT_INPUT_EVENT_MODE_ASYNC);
+        mInputManager.injectInputEvent(KeyEvent.changeAction(down, KeyEvent.ACTION_UP),
+                InputManager.INJECT_INPUT_EVENT_MODE_ASYNC);
+        doHapticFeedback();
     }
 
     private void launchCamera() {
@@ -129,6 +199,18 @@ public class InputActionExecutor {
         final Intent intent = new Intent(lineageos.content.Intent.ACTION_SCREEN_CAMERA_GESTURE);
         mContext.sendBroadcastAsUser(intent, UserHandle.CURRENT,
                 Manifest.permission.STATUS_BAR_SERVICE);
+        doHapticFeedback();
+    }
+
+    private void launchApp(String packageName) {
+        final Intent intent = getCurrentUserPackageManager().getLaunchIntentForPackage(packageName);
+        if (intent == null) {
+            Log.w(TAG, "Cannot open " + packageName);
+            return;
+        }
+        performWakeUp();
+        intent.addFlags(Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED);
+        mContext.startActivityAsUser(intent, UserHandle.CURRENT);
         doHapticFeedback();
     }
 
@@ -214,6 +296,23 @@ public class InputActionExecutor {
         }
     }
 
+    private void takeScreenshot() {
+        mScreenshotHelper.takeScreenshot(SCREENSHOT_VENDOR_GESTURE, mHandler, null);
+        doHapticFeedback();
+    }
+
+    private void launchAssistant() {
+        final SearchManager searchManager = mContext.getSystemService(SearchManager.class);
+        if (searchManager == null) {
+            return;
+        }
+        performWakeUp();
+        final Bundle args = new Bundle();
+        args.putLong(Intent.EXTRA_TIME, SystemClock.uptimeMillis());
+        searchManager.launchAssist(args);
+        doHapticFeedback();
+    }
+
     private void dispatchMediaKeyWithWakeLockToMediaSession(final int keycode) {
         final MediaSessionLegacyHelper helper = MediaSessionLegacyHelper.getHelper(mContext);
         if (helper == null) {
@@ -286,13 +385,17 @@ public class InputActionExecutor {
     }
 
     private Intent getLaunchableIntent(Intent intent) {
-        PackageManager pm = mContext.createContextAsUser(
-                UserHandle.of(ActivityManager.getCurrentUser()), 0 /*flags*/).getPackageManager();
+        PackageManager pm = getCurrentUserPackageManager();
         List<ResolveInfo> resInfo = pm.queryIntentActivities(intent,
                 PackageManager.ResolveInfoFlags.of(0));
         if (resInfo.isEmpty()) {
             return null;
         }
         return pm.getLaunchIntentForPackage(resInfo.get(0).activityInfo.packageName);
+    }
+
+    private PackageManager getCurrentUserPackageManager() {
+        return mContext.createContextAsUser(
+                UserHandle.of(ActivityManager.getCurrentUser()), 0 /*flags*/).getPackageManager();
     }
 }
