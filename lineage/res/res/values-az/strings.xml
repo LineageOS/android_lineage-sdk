@@ -83,4 +83,8 @@
     <string name="charging_control_notification_content_limit_reached">Batareya %1$d%% doldu</string>
     <string name="charging_control_notification_content_target">Batareya %1$s ərzində tam dolacaq</string>
     <string name="charging_control_notification_content_target_reached">Batareya doldu</string>
+    <string name="keyhandler_name_tv">TV</string>
+    <string name="keyhandler_name_settings">Ayarlar</string>
+    <string name="keyhandler_name_input">Giriş</string>
+    <string name="keyhandler_name_apps">Tətbiqlər</string>
 </resources>
